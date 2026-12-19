@@ -90,7 +90,34 @@ Keep a matching OS and data backup for rollback. A downgrade can require a wipe.
 
 ## Optional Realme apps
 
-Camera and Photos are separate from the ROM. The [Native25 packages](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107) and [their instructions](https://github.com/wjdob/lineageos-realmegt2pro/blob/36b7b78fde107a29f65bb6e512ef15a16592b855/INSTALL.md) are for that release. If the installer stops at a recovery identity check, leave the check in place and [report the error](https://github.com/wjdob/lineageos-realmegt2pro/issues/26).
+**Camera alpha9** fixes the frozen front Night preview. Photos alpha9 uses the same library. These ZIPs require Native28 and its standard recovery. The ROM and Google apps work independently of these add-ons.
+
+| Already on Native28 | Download |
+| --- | --- |
+| Neither Realme app | [Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-camera-24.0-alpha9-api37-install.zip), [Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-photos-24.0-alpha9-api37-install.zip) or both, one ZIP at a time |
+| Only Camera alpha6 | [Camera upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-camera-24.0-alpha9-api37-install.zip) |
+| Only Photos alpha6 | [Photos upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-photos-24.0-alpha9-api37-install.zip) |
+| Both alpha6 apps | [Camera + Photos upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-camera-photos-24.0-alpha6-to-alpha9-api37.zip) only |
+| One alpha9 app | Add the other app with its standalone ZIP if wanted |
+| Both alpha9 apps | Up to date |
+
+Camera and Photos share files. Upgrade an existing alpha6 app before adding a second app. For any other version or an unknown combination, stop and [ask for help](https://github.com/wjdob/lineageos-realmegt2pro/issues/new/choose).
+
+1. [Back up first](#backups-and-bootloader). Let Android finish any OTA merge. Compare each ZIP’s SHA-256 with [SHA256SUMS-alpha9](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/SHA256SUMS-alpha9).
+2. Reboot to Native28 recovery. Leave system unmounted and keep your data. Choose **Apply update > Apply from ADB**.
+3. Run `adb sideload filename.zip` with your chosen ZIP. Wait for recovery to report success. If asked about additional packages, choose **No**. For a second ZIP, select **Apply from ADB** again and repeat this step.
+4. Choose **Reboot system now**. To check the fix, open Camera, select **Night** and switch to the front camera.
+
+If verification or installation fails, stop and save the recovery log. Leave recovery open if it reports an incomplete rollback. See [recovery identity errors](https://github.com/wjdob/lineageos-realmegt2pro/issues/26).
+
+**Checks and removal.** Use the same sideload steps. A check verifies the requirements for a fresh install or checks an existing alpha9 installation. Each remover targets one alpha9 app and keeps files the other app needs. Back up app data before removal.
+
+| App | Read-only check | Remove |
+| --- | --- | --- |
+| Camera | [Check Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-camera-24.0-alpha9-api37-check.zip) | [Remove Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-camera-24.0-alpha9-api37-remove.zip) |
+| Photos | [Check Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-photos-24.0-alpha9-api37-check.zip) | [Remove Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/realme-photos-24.0-alpha9-api37-remove.zip) |
+
+[Testing and limitations](RELEASE_NOTES.md) · [Earlier Native25 packages](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107)
 
 [Clock alpha5](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native25-20261107/realme-clock-15.10.13-alpha5-api36-api37.apk) installs as a normal APK. Allow notifications for alarm controls. Full-screen alarms worked on Native25 with **Display over other apps** enabled. Native28 alarms remain untested.
 

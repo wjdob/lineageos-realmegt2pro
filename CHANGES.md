@@ -11,6 +11,10 @@ the foundation. Original authors retain credit. [Sources](SOURCES.md) lists exac
 
 [Native28 patches](source/native28/README.md) · [Test results](RELEASE_NOTES.md)
 
+## Optional Camera and Photos alpha9
+
+Realme supplies the front Night profiles. The [Camera SDK patch](https://github.com/wjdob/realmegt2pro-oem-apps/blob/lineage-24.0/FRONT_NIGHT.md) selects the four-stream profile and clears the request for the extra noise-reduction stream. Android keeps its normal buffer checks. Photos shares the updated library and adds previews for Camera images in Recently deleted.
+
 ## Earlier work
 
 | Area | Upstream work | Project changes |

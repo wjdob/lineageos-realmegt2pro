@@ -14,11 +14,18 @@ Unofficial LineageOS 24.0 / Android 17 for Realme GT2 Pro. Tested with a no-wipe
 - PIN, fingerprint, apps, media, Play Store sign-in, video with sound and a screen-off notification all worked.
 - Google apps, Camera alpha7 and Photos alpha8 survived the update together. All 38 checked app settings matched.
 
+## Optional Camera and Photos alpha9
+
+[Download the app update](INSTALL.md#optional-realme-apps) to fix the frozen front Night preview. The ROM ZIP is unchanged.
+
+On Native28, upgrading Camera alpha7 and Photos alpha8 to alpha9 kept all 38 checked settings. Front Night worked after repeated switches and reopening Camera. A selfie saved and opened with normal colours. Rear Photo, the newest thumbnail and Markup **Save copy** also worked.
+
+Fresh installs, upgrades from public alpha6, removal and rollback have only been tested offline. The **Open Photo** fallback still needs a phone test.
+
 ## Known issues and test limits
 
 - Results are pending for [China Unicom](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) and [Jio](https://github.com/wjdob/lineageos-realmegt2pro/issues/27). Dual SIM, roaming and fallback still need testing.
-- Clean installs, direct updates from Native25 or Android 16, downgrades and [other app combinations](https://github.com/wjdob/lineageos-realmegt2pro/issues/5) remain untested. Native28 contains the ROM only. The [older app downloads](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107) stay with Native25. The [Camera installer check](https://github.com/wjdob/lineageos-realmegt2pro/issues/26) is still open.
-- Realme Camera can freeze in front Night mode. Use **Photo** for selfies. A [separate Camera SDK fix](https://github.com/wjdob/realmegt2pro-oem-apps/blob/81a7e6a9b9c0c4b2454d76ec3806a7b3b99bc8f8/FRONT_NIGHT.md) restored the preview and saved a normally coloured selfie in a temporary test. The current downloads still use the earlier SDK.
+- Clean installs, direct updates from Native25 or Android 16, downgrades and [other app combinations](https://github.com/wjdob/lineageos-realmegt2pro/issues/5) remain untested. The [Camera installer check](https://github.com/wjdob/lineageos-realmegt2pro/issues/26) is still open.
 - Setting **Skin texture** to **0** avoided a white square around faces with screen flash on or off.
 - Realme Photos needs the OEM privacy service for photo locking. Some share targets show duplicate or missing names.
 - Peak SuperVOOC power, NFC and outdoor L5 reception remain unverified on this build. The ROM preserves existing GNSS settings. It doesn't apply the [L5 patch](https://github.com/wjdob/lineageos-realmegt2pro/issues/17).

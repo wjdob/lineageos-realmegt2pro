@@ -24,7 +24,8 @@ The RMX3301 filenames refer to the firmware on the RMX3300 test phone. Other reg
 
 - If you use **Native27**, back up first and use [Local update](INSTALL.md#updates-and-app-data) with the ROM ZIP. The tested upgrade kept apps and data. Direct upgrades from Native25 remain untested.
 - For a **first install**, read the [backup and FRP steps](INSTALL.md#backups-and-bootloader). Flash the matching support images, enter recovery, format data and sideload the ROM. **Formatting erases internal storage.**
-- For **Google apps**, install Android 17 ARM64 MindTheGapps in recovery before the first Android boot. The [previous release](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107) has Realme Camera, Photos and Clock. Its Camera and Photos installers still need testing on Native28.
+- For **Google apps**, install Android 17 ARM64 MindTheGapps in recovery before the first Android boot.
+- [**Realme Camera and Photos alpha9**](INSTALL.md#optional-realme-apps) fix the front Night freeze. Choose the ZIP for your installed apps. Clock is optional too.
 
 **Keep the bootloader unlocked.** Relocking with custom or mismatched images can brick the phone. Read the [security notes](RELEASE_NOTES.md#security) before installing.
 

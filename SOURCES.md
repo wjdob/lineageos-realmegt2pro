@@ -4,7 +4,7 @@
 
 The [Native28 source changes](source/native28/README.md) apply to the [Native25 source kit](source/lineage-24.0/README.md). The [release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-rmx3301-native28-20261219) includes both. Native28 keeps the same manifest pins and adds seven patches and an updated stock file list.
 
-The [front Night SDK fix](https://github.com/wjdob/realmegt2pro-oem-apps/blob/81a7e6a9b9c0c4b2454d76ec3806a7b3b99bc8f8/FRONT_NIGHT.md) is a separate Camera change developed after the release.
+[Camera and Photos alpha9](INSTALL.md#optional-realme-apps) include the [front Night SDK change and build steps](https://github.com/wjdob/realmegt2pro-oem-apps/blob/lineage-24.0/FRONT_NIGHT.md). [App checksums](SHA256SUMS-alpha9) cover the add-ons. [ROM checksums](SHA256SUMS) cover the original release.
 
 ## Native25 source repositories
 
