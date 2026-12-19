@@ -5,9 +5,9 @@ the foundation. Original authors retain credit. [Sources](SOURCES.md) lists exac
 
 ## Native28 since Native25
 
-- **IMS**. I added an SELinux label for `persist.oplus.qspa.modem` and moved the existing Oplus startup action to `post-fs-data`. It still depends on `ro.boot.vendor.qspa.modem=enabled`. [Issue #25](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) identified the missing property.
-- **USB-C**. I updated the UCSI driver in pjgowtham's kernel to handle reconnects while it finishes the previous event and to recheck for changes after an acknowledgement.
-- **Camera**. I included Realme's .1410 `libyuvwrapper.so` and `snapSkinmask.bin` in the vendor file list. The selfie retouching square is still visible.
+- The **IMS** fix labels `persist.oplus.qspa.modem` in SELinux and moves the Oplus startup action to `post-fs-data`. It still depends on `ro.boot.vendor.qspa.modem=enabled`. [Issue #25](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) identified the missing property.
+- The UCSI driver in pjgowtham's kernel now handles **USB-C** reconnects during a previous event and rechecks the port after acknowledging it.
+- The vendor file list now includes two **camera** files from Realme's .1410 firmware, `libyuvwrapper.so` and `snapSkinmask.bin`. The selfie retouching square is still visible.
 
 [Native28 patches](source/native28/README.md) · [Test results](RELEASE_NOTES.md)
 

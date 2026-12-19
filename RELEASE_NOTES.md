@@ -1,24 +1,25 @@
 # Native28 beta
 
-I updated my Realme GT2 Pro from Native27 without wiping data. It's an RMX3300 running RMX3301 TW .1410 firmware.
+Unofficial LineageOS 24.0 / Android 17 for Realme GT2 Pro. Tested with a no-wipe update from Native27 on a Chinese-market RMX3300 running RMX3301 TW .1410 firmware.
 
 ## What changed since Native25
 
-- **VoLTE**. The ROM now sets the Oplus modem property early enough for Android to find the Qualcomm IMS apps when the bootloader reports support. Thanks to the [China Unicom report](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) for pointing out the property.
-- **USB-C**. I changed how the kernel handles connectors that disconnect and reconnect in quick succession. My powered AUX splitter worked on a repeat test. I still need more reconnect tests.
-- **Camera**. I added the stock image scaler and skin mask. Rear Night photos and ordinary shots with the low-light countdown had normal colours on Native26c and Native27. I haven't repeated those tests on Native28.
+- The **VoLTE** fix sets the Oplus modem property early enough for Android to find the Qualcomm IMS apps when the bootloader reports support. Thanks to the [China Unicom report](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) for pointing out the property.
+- The kernel now rechecks **USB-C** connections after rapid reconnects. A powered AUX splitter worked on a repeat test. Intermittent failures need more testing.
+- The ROM includes the stock **camera** image scaler and skin mask. Rear Night photos and ordinary shots with the low-light countdown had normal colours on Native26c and Native27. The same rear camera checks are pending on Native28.
 
-## What I tested on Native28
+## Native28 test results
 
-- IMS registered before the first unlock on Freedom Mobile in Canada. Incoming and outgoing calls stayed on LTE with audio both ways. My existing VoLTE override was already on. I left carrier settings unchanged.
+- IMS registered before the first unlock on Freedom Mobile in Canada. Incoming and outgoing calls stayed on LTE with audio both ways. The existing VoLTE override was on. Carrier settings stayed unchanged.
 - PIN, fingerprint, apps, media, Play Store sign-in, video with sound and a screen-off notification all worked.
-- Google apps, Camera alpha7 and Photos alpha8 survived the update together. All 38 Camera and Photos settings I compared matched.
+- Google apps, Camera alpha7 and Photos alpha8 survived the update together. All 38 checked app settings matched.
 
 ## Known issues and test limits
 
-- I'm waiting for results on [China Unicom](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) and [Jio](https://github.com/wjdob/lineageos-realmegt2pro/issues/27). Dual SIM, roaming and fallback still need testing.
-- I haven't tested a clean install, a direct update from Native25 or Android 16, a downgrade, or [each app combination](https://github.com/wjdob/lineageos-realmegt2pro/issues/5). Native28 contains the ROM only. The [older app downloads](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107) stay with Native25. The [Camera installer check](https://github.com/wjdob/lineageos-realmegt2pro/issues/26) is still open.
-- In Realme Camera, front Night can freeze the preview. I use ordinary Photo for selfies. Setting **Skin texture** to **0** avoided a white square around faces with screen flash on or off.
+- Results are pending for [China Unicom](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) and [Jio](https://github.com/wjdob/lineageos-realmegt2pro/issues/27). Dual SIM, roaming and fallback still need testing.
+- Clean installs, direct updates from Native25 or Android 16, downgrades and [other app combinations](https://github.com/wjdob/lineageos-realmegt2pro/issues/5) remain untested. Native28 contains the ROM only. The [older app downloads](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107) stay with Native25. The [Camera installer check](https://github.com/wjdob/lineageos-realmegt2pro/issues/26) is still open.
+- Realme Camera can freeze in front Night mode. Use **Photo** for selfies. A [separate Camera SDK fix](https://github.com/wjdob/realmegt2pro-oem-apps/blob/81a7e6a9b9c0c4b2454d76ec3806a7b3b99bc8f8/FRONT_NIGHT.md) restored the preview and saved a normally coloured selfie in a temporary test. The current downloads still use the earlier SDK.
+- Setting **Skin texture** to **0** avoided a white square around faces with screen flash on or off.
 - Realme Photos needs the OEM privacy service for photo locking. Some share targets show duplicate or missing names.
 - Peak SuperVOOC power, NFC and outdoor L5 reception remain unverified on this build. The ROM preserves existing GNSS settings. It doesn't apply the [L5 patch](https://github.com/wjdob/lineageos-realmegt2pro/issues/17).
 

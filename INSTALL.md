@@ -3,7 +3,7 @@
 Tested on an RMX3300 Chinese-market handset converted to RMX3301 TW .1410
 firmware, project 21631. The RMX3301 checks below refer to the installed firmware
 identity. Use matching firmware and partition layouts when selecting packages. Read the [release limits](RELEASE_NOTES.md).
-I tested [Local update from Native27](#updates-and-app-data). A clean install and a direct upgrade from Native25 or Android 16 still need testing.
+[Local update from Native27](#updates-and-app-data) kept apps and data. A clean install and a direct upgrade from Native25 or Android 16 still need testing.
 
 ## Backups and bootloader
 
@@ -82,9 +82,9 @@ The ROM updates 13 OS partitions. It leaves bootloader firmware, radio firmware 
 
 1. Back up your data. Download [Native28](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native28-20261219) and compare the ROM ZIP's SHA-256 with `SHA256SUMS`.
 2. Open **Settings > System > Updater > Local update** and select `lineage-24.0-RMX3301-native28.zip`. Install the update. Leave data intact.
-3. Wait for the reboot prompt. Finalizing took about 11 minutes on my phone, mostly at 0%. Reboot and let Android finish merging the update before using recovery.
+3. Wait for the reboot prompt. Finalizing took about 11 minutes in testing, mostly at 0%. Reboot and let Android finish merging the update before using recovery.
 
-I updated from Native27 and kept my Google session, Camera alpha7 and Photos alpha8. I haven't tested this update from Native25 with the public alpha6 packages. If you rely on those apps, wait for that check. See [issue #5](https://github.com/wjdob/lineageos-realmegt2pro/issues/5).
+The Native27 update preserved Google sign-in, Camera alpha7 and Photos alpha8. Upgrading from Native25 with the public alpha6 packages remains untested. If you rely on those apps, wait for that check. See [issue #5](https://github.com/wjdob/lineageos-realmegt2pro/issues/5).
 
 Keep a matching OS and data backup for rollback. A downgrade can require a wipe. Adding Google apps to a Google-free setup requires a clean install.
 
@@ -92,7 +92,7 @@ Keep a matching OS and data backup for rollback. A downgrade can require a wipe.
 
 Camera and Photos are separate from the ROM. The [Native25 packages](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107) and [their instructions](https://github.com/wjdob/lineageos-realmegt2pro/blob/36b7b78fde107a29f65bb6e512ef15a16592b855/INSTALL.md) are for that release. If the installer stops at a recovery identity check, leave the check in place and [report the error](https://github.com/wjdob/lineageos-realmegt2pro/issues/26).
 
-[Clock alpha5](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native25-20261107/realme-clock-15.10.13-alpha5-api36-api37.apk) installs as a normal APK. Allow notifications for alarm controls. On Native25 I also enabled **Display over other apps** for full-screen alarms. I haven't retested alarms on Native28.
+[Clock alpha5](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native25-20261107/realme-clock-15.10.13-alpha5-api36-api37.apk) installs as a normal APK. Allow notifications for alarm controls. Full-screen alarms worked on Native25 with **Display over other apps** enabled. Native28 alarms remain untested.
 
 ## Returning to stock
 

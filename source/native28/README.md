@@ -1,6 +1,6 @@
 # Native28 source changes
 
-I used the [Native25 source kit](../lineage-24.0/README.md) with the same [pinned manifest](../lineage-24.0/manifests/lineage-24.0-candidate.xml). This directory contains the files that changed for Native28.
+Native28 uses the [Native25 source kit](../lineage-24.0/README.md) with the same [pinned manifest](../lineage-24.0/manifests/lineage-24.0-candidate.xml). This directory contains the files that changed for Native28.
 
 | Patches | Change |
 | --- | --- |
@@ -23,4 +23,4 @@ python3 tools/build/reconstruct_candidate.py --tree "$TREE" \
   --recipe tools/build/recipe-24.0.json --output tmp/verified
 ```
 
-I verified the hashes of the 39 modified and 12 added files this way. A full build also needs the stock files, Android build tools and your own signing keys. See [kernel source and credits](../../SOURCES.md#kernel).
+All 39 modified files and 12 added files passed this check. A full build also needs the stock files, Android build tools and your own signing keys. See [kernel source and credits](../../SOURCES.md#kernel).
