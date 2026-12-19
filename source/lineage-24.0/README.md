@@ -10,4 +10,4 @@ own signing keys. The required file hashes are listed in the configurations.
 their compatibility files and recovery packages.
 
 Build-time status text in original configurations is historical.
-[Release notes](../../RELEASE_NOTES.md) describe the published release's test results.
+[Release notes](https://github.com/wjdob/lineageos-realmegt2pro/blob/36b7b78fde107a29f65bb6e512ef15a16592b855/RELEASE_NOTES.md) describe the published release's test results.

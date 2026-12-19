@@ -20,7 +20,7 @@ body:
     id: versions
     attributes:
       label: ROM and app versions
-      placeholder: "Native25; Camera alpha1 API37"
+      placeholder: "ROM build and exact Camera package version"
     validations:
       required: true
   - type: textarea

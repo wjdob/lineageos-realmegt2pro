@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "base": "source/lineage-24.0",
+  "base_public_commit": "36b7b78fde107a29f65bb6e512ef15a16592b855",
+  "rom_source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0",
+  "files": [
+    {
+      "path": "configs/lineage-24.0-vendor-inputs.json",
+      "sha256": "c134d5053f22ee14374e83703bb98ac1bc2f9b385ae8805fb5cd08541c0522f2",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "configs/lineage-24.0-vendor-output.json",
+      "sha256": "cdca213d952776ad4ccd527c870a95691a50df059c1a975b7500dfeb7a237f08",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "patches/experimental/0001-usb-ucsi-connector-handoff.patch",
+      "sha256": "5e1f5d6ace2df21ee4d51fe3a7c6eaa6cac36bfe702144db22a5d56822e5ba82",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "patches/experimental/0002-usb-ucsi-recheck-after-ack.patch",
+      "sha256": "e12f3dac72d1c1dbdbffc3a1c53030d6fe7fef7368d782b3568829c17f8c4d7b",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "patches/experimental/0003-ferrari-aps-yuv-scaler.patch",
+      "sha256": "2d3308e9cda5164d160cb22fd61668ea9b3b92eef2109dd78fd1faa1d8e34e6e",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "patches/experimental/0004-ferrari-snapshot-mask.patch",
+      "sha256": "7644f6fd094eb555eea90f9f72082841660ad70ddd2c6bb395f944c1bf47f919",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "patches/experimental/0005-usb-ucsi-follow-connector-bursts.patch",
+      "sha256": "b251897bb3b5ba87934d168feb10e3524ae3d458749a93ae84218d0e48034675",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "patches/experimental/0008-oplus-ims-modem-context.patch",
+      "sha256": "19b313f030d8249d79f2c5929f04983683fd8215d1ce335658ff294d14546b16",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "patches/experimental/0009-oplus-ims-pre-zygote.patch",
+      "sha256": "d709ad95b6649a16d5bfbff4eae9e0ba8bff8b9d34f2a037ed2e5cebef75f92a",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    },
+    {
+      "path": "tools/build/recipe-24.0.json",
+      "sha256": "c7d68dda56d9ca1da53af95c6e5f0c37a7bedf63cfb5e45ede7392aba2cc6306",
+      "source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0"
+    }
+  ]
+}

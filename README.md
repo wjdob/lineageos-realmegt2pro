@@ -1,11 +1,12 @@
 # LineageOS for Realme GT2 Pro
 
-Unofficial **LineageOS 24.0 / Android 17** for **Realme GT2 Pro (ferrari)**.
-Realme Camera and Photos/editor are optional packages. Google apps are installed
-separately with MindTheGapps. Realme Clock is available as an optional APK.
+I maintain this unofficial **LineageOS 24.0 (Android 17)** port for the Realme GT2 Pro (`ferrari`).
 
-**Current Android 17 beta:** [Native25](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107).
-[Android 16 downloads and guide](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-23.2).
+**[Download Native28 beta](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native28-20261219)** · [Install or update](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/kernel-source-RMX3301-native28.tar.gz)
+
+Native28 fixes IMS startup on my phone. I tested incoming and outgoing VoLTE calls on Freedom Mobile in Canada. It also includes USB-C reconnect changes and two stock camera files.
+
+[Android 16 downloads and guide](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-23.2)
 
 ## Device and firmware
 
@@ -17,38 +18,15 @@ separately with MindTheGapps. Realme Clock is available as an optional APK.
 | Development handset | RMX3300, Chinese-market model |
 | Firmware baseline | RMX3301, project 21631, TW `RMX3301_15.0.0.1410(EX01)` |
 
-The development handset is an RMX3300 originally sold in China and later flashed
-with RMX3301 TW firmware. The test results include this converted RMX3300.
-RMX3301 names in properties, downloads and installer checks identify the firmware
-target. Compatibility checks concern installed firmware and partition layout;
-other firmware configurations still need qualification.
-
-## Tested features
-
-- Calls, mobile data, Wi-Fi, hotspot, Bluetooth audio, PIN and fingerprint unlock.
-- Video playback, High/Max display resolution, status-bar alignment and smooth dimming.
-- Realme Camera photos and video, sound, flash, Portrait, filters, HEIC/10-bit and latest-photo viewing.
-- Realme Photos viewing, editing, Markup, Remover, Replace original, album moves and sharing.
-- Optional Google sign-in, Play Store downloads and app updates.
-- Realme Clock alarms, full-screen alarm controls, timer, stopwatch and World Clock.
-
-This is a beta tested on one development phone. Read the
-[known issues and test limits](RELEASE_NOTES.md) before installing.
-
-Camera/Photos **alpha6** adds a working Lens button, persistent HEVC recording
-settings and optional JPEG conversion for sharing 10-bit HEIC photos. Install
-Google Lens to use the Lens button. See [release notes](RELEASE_NOTES.md).
+I use a Chinese RMX3300 flashed with RMX3301 TW firmware. The RMX3301 filenames refer to the firmware. Other regions may work. Check that your firmware and partition layout match before flashing.
 
 ## Quick start
 
-1. Read [Install](INSTALL.md). Back up your data and core partitions, and check FRP/account access.
-2. Download the ROM and matching recovery-support ZIP from [Native25](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107). Verify `SHA256SUMS`.
-3. With the bootloader unlocked, flash the matching support images, enter recovery, format data and sideload the ROM.
-4. If wanted, install Android 17 ARM64 MindTheGapps before the first Android boot.
-5. Finish setup and wait for the background update merge to complete. Then install any optional Camera/Photos packages. Clock installs as a normal APK.
+- If you use **Native27**, back up first and use [Local update](INSTALL.md#updates-and-app-data) with the ROM ZIP. I kept my apps and data. I haven't tested a direct update from Native25.
+- For a **first install**, read the [backup and FRP steps](INSTALL.md#backups-and-bootloader). Flash the matching support images, enter recovery, format data and sideload the ROM. **Formatting erases internal storage.**
+- For **Google apps**, install Android 17 ARM64 MindTheGapps in recovery before the first Android boot. The [previous release](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native25-20261107) has Realme Camera, Photos and Clock. I haven't tested its Camera or Photos installers on Native28.
 
-**The first installation erases internal storage. Keep the bootloader unlocked;
-relocking custom or mismatched images can brick the phone.**
+**Keep the bootloader unlocked.** Relocking with custom or mismatched images can brick the phone. Read the [security notes](RELEASE_NOTES.md#security) before installing.
 
 ## Sources and support
 

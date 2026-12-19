@@ -20,7 +20,7 @@ body:
     id: versions
     attributes:
       label: ROM and app versions
-      placeholder: "Native25; Clock 15.10.13 alpha5"
+      placeholder: "ROM build and exact Clock package version"
     validations:
       required: true
   - type: textarea

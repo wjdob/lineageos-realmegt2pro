@@ -1,0 +1,10 @@
+--- a/proprietary-files.txt
++++ b/proprietary-files.txt
+@@ -924,6 +924,7 @@
+ odm/lib64/libapsjpeg.so
+ odm/lib64/libapspng.so
+ odm/lib64/libapsyuv.so
++odm/lib64/libyuvwrapper.so
+ odm/lib64/libarc_eis_custom.so
+ odm/lib64/libarcsoft_aicolor_image.so
+ odm/lib64/libarcsoft_aicolor_video.so

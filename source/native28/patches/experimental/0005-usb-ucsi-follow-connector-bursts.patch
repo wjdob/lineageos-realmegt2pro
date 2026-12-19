@@ -1,0 +1,53 @@
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -690,7 +690,8 @@
+ 	struct ucsi_connector_status post_ack_status;
+ 	enum typec_role role;
+ 	enum usb_role u_role = USB_ROLE_NONE;
+-	bool rechecked = false;
++	unsigned int rechecks = 0;
++	bool notified;
+ 	u16 inferred_changes;
+ 	u16 changed_flags;
+ 	u64 command;
+@@ -745,7 +746,7 @@
+ 
+ 	/* 3. ACK connector change */
+ 	ret = ucsi_acknowledge_connector_change(ucsi);
+-	clear_bit(EVENT_PENDING, &ucsi->flags);
++	notified = test_and_clear_bit(EVENT_PENDING, &ucsi->flags);
+ 	if (ret) {
+ 		dev_err(ucsi->dev, "%s: ACK failed (%d)", __func__, ret);
+ 		goto out_unlock;
+@@ -789,17 +790,22 @@
+ 
+ 	/* 6. If PPM reported a new change, then restart in order to ACK */
+ 	if (post_ack_status.change) {
++		con->unprocessed_changes |= post_ack_status.change;
++		if (test_bit(EVENT_PENDING, &ucsi->flags))
++			goto out_unlock;
++
+ 		/*
+-		 * The transport can deliver a new connector event in the
+-		 * completion of the ACK above. Clearing EVENT_PENDING then
+-		 * consumes it before the worker can queue the next pass.
+-		 * Recheck once if no fresh notification is waiting. Keep
+-		 * the normal handoff for queued work, and bound the extra
+-		 * work if the controller never clears the change bits.
++		 * An ACK can carry the next indication. The first clear can
++		 * include the initial event, so always allow one reread.
++		 * On a retry, hand a fresh indication with changed state
++		 * back to the queue instead of extending the lock hold.
++		 * A controller can also advance without an indication.
++		 * Bound polling in that case and stop on unchanged flags.
+ 		 */
+-		if (!rechecked && !test_bit(EVENT_PENDING, &ucsi->flags)) {
+-			rechecked = true;
+-			con->unprocessed_changes |= post_ack_status.change;
++		if (rechecks && notified && changed_flags)
++			set_bit(EVENT_PENDING, &ucsi->flags);
++		else if (!rechecks || (changed_flags && rechecks < 4)) {
++			rechecks++;
+ 			goto recheck;
+ 		}
+ 		goto out_unlock;

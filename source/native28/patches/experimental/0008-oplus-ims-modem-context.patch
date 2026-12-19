@@ -1,0 +1,8 @@
+--- a/sepolicy/qti/private/property_contexts
++++ b/sepolicy/qti/private/property_contexts
+@@ -66,4 +66,5 @@
+ # Radio
++persist.oplus.qspa.modem            u:object_r:exported_default_prop:s0 exact enum enabled disabled
+ persist.radio.oplus.qcrild_start    u:object_r:exported_system_prop:s0
+ ro.build.display.full_id            u:object_r:exported_system_prop:s0
+ ro.build.oplus_nv_id                u:object_r:exported_system_prop:s0

@@ -1,0 +1,42 @@
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -690,6 +690,7 @@
+ 	struct ucsi_connector_status post_ack_status;
+ 	enum typec_role role;
+ 	enum usb_role u_role = USB_ROLE_NONE;
++	bool rechecked = false;
+ 	u16 inferred_changes;
+ 	u16 changed_flags;
+ 	u64 command;
+@@ -725,6 +726,7 @@
+ 	 * short transitional changes.
+ 	 */
+ 
++recheck:
+ 	/* 1. First UCSI_GET_CONNECTOR_STATUS */
+ 	command = UCSI_GET_CONNECTOR_STATUS | UCSI_CONNECTOR_NUMBER(con->num);
+ 	ret = ucsi_send_command(ucsi, command, &pre_ack_status,
+@@ -786,8 +788,22 @@
+ 	con->unprocessed_changes |= inferred_changes;
+ 
+ 	/* 6. If PPM reported a new change, then restart in order to ACK */
+-	if (post_ack_status.change)
++	if (post_ack_status.change) {
++		/*
++		 * The transport can deliver a new connector event in the
++		 * completion of the ACK above. Clearing EVENT_PENDING then
++		 * consumes it before the worker can queue the next pass.
++		 * Recheck once if no fresh notification is waiting. Keep
++		 * the normal handoff for queued work, and bound the extra
++		 * work if the controller never clears the change bits.
++		 */
++		if (!rechecked && !test_bit(EVENT_PENDING, &ucsi->flags)) {
++			rechecked = true;
++			con->unprocessed_changes |= post_ack_status.change;
++			goto recheck;
++		}
+ 		goto out_unlock;
++	}
+ 
+ 	/* 7. Continue as if nothing happened */
+ 	con->status = post_ack_status;

@@ -1,0 +1,43 @@
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -660,6 +660,25 @@
+ 			con->num);
+ 	else
+ 		ucsi_altmode_update_active(con);
++}
++
++/*
++ * Release the worker or claim the next change in one operation. Otherwise
++ * a notification between the pending check and clearing EVENT_PROCESSING
++ * observes a busy worker and leaves no work queued for the new event.
++ */
++static bool ucsi_finish_connector_work(struct ucsi *ucsi)
++{
++	unsigned long old, next;
++	bool again;
++
++	do {
++		old = READ_ONCE(ucsi->flags);
++		again = old & BIT(EVENT_PENDING);
++		next = old & ~BIT(again ? EVENT_PENDING : EVENT_PROCESSING);
++	} while (cmpxchg(&ucsi->flags, old, next) != old);
++
++	return again;
+ }
+ 
+ static void ucsi_handle_connector_change(struct work_struct *work)
+@@ -835,13 +854,8 @@
+ 	trace_ucsi_connector_change(con->num, &con->status);
+ 
+ out_unlock:
+-	if (test_and_clear_bit(EVENT_PENDING, &ucsi->flags)) {
++	if (ucsi_finish_connector_work(ucsi))
+ 		schedule_work(&con->work);
+-		mutex_unlock(&con->lock);
+-		return;
+-	}
+-
+-	clear_bit(EVENT_PROCESSING, &ucsi->flags);
+ 	mutex_unlock(&con->lock);
+ }
+ 

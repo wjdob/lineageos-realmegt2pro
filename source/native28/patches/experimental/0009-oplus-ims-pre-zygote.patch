@@ -1,0 +1,6 @@
+--- a/init/init.oplus.rc
++++ b/init/init.oplus.rc
+@@ -41,2 +41,2 @@
+-on property:ro.boot.vendor.qspa.modem=enabled
++on post-fs-data && property:ro.boot.vendor.qspa.modem=enabled
+     setprop persist.oplus.qspa.modem enabled

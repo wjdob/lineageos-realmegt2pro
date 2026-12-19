@@ -1,6 +1,10 @@
 # Sources and credits
 
-## Source repositories
+## Native28
+
+The [Native28 source changes](source/native28/README.md) apply to the [Native25 source kit](source/lineage-24.0/README.md). The [release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-rmx3301-native28-20261219) includes both. The manifest pins are unchanged. I added seven patches and updated the list of required stock files.
+
+## Native25 source repositories
 
 | Repository | Contents |
 | --- | --- |
@@ -9,7 +13,7 @@
 | [Build manifests](https://github.com/wjdob/lineageos-realmegt2pro-manifests/tree/lineage-24.0) | Pinned source versions, remaining patches and build preparation |
 | [Optional Realme apps](https://github.com/wjdob/realmegt2pro-oem-apps/tree/lineage-24.0) | Camera, Photos/editor and Clock compatibility tools |
 
-Use matching version branches. For Native25, the source tag is **`source-native25-20261107`**:
+Use matching version branches. For Native25, the source tag is **`source-native25-20261107`**.
 
 | Repository | Commit |
 | --- | --- |
@@ -28,7 +32,7 @@ remain available for inspecting the release.
 
 ## Kernel
 
-Native25 uses **Linux 5.10.246-gki-g914935583f0c**, based on pjgowtham's SM8450 work.
+Native28 uses **Linux 5.10.246-gki-g914935583f0c-dirty**, based on pjgowtham's SM8450 work.
 
 | Tree | Revision |
 | --- | --- |
@@ -36,12 +40,13 @@ Native25 uses **Linux 5.10.246-gki-g914935583f0c**, based on pjgowtham's SM8450 
 | [Device trees](https://github.com/pjgowtham/android_kernel_oneplus_sm8450-devicetrees/tree/d8f3eb3fe8f98facd9669aa97d1247f6580e1e58) | `d8f3eb3fe8f98facd9669aa97d1247f6580e1e58` |
 | [Modules](https://github.com/pjgowtham/android_kernel_oneplus_sm8450-modules/tree/ca1104519fcb7e769129e75458a9da4833bcc751) | `ca1104519fcb7e769129e75458a9da4833bcc751` |
 
-Download the [complete kernel source archive](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native25-20261107/kernel-source-RMX3301-native25.tar.gz).
+Download the [complete kernel source archive](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/kernel-source-RMX3301-native28.tar.gz).
 It includes all three trees, license texts, the applied trusted-app memory change,
-and the build configuration in `release/kernel_configs.txt` and `kernel_version.txt`.
-The source and configuration match Package-23b, so Native25 uses the same archive contents.
+the three USB-C changes and the build configuration. See `release/kernel_configs.txt`,
+`release/kernel_version.txt` and `release/kernel-pins.json` inside the archive.
+The `-dirty` suffix reflects local changes on top of the kernel revision above.
 
-To inspect kernel history:
+To inspect the base revision, run these commands.
 
 ```sh
 git clone https://github.com/pjgowtham/android_kernel_oneplus_sm8450.git
@@ -71,4 +76,4 @@ Submit code changes to the relevant source repository and include the LineageOS 
 The Lens app-package revision uses [this source commit](https://github.com/wjdob/realmegt2pro-oem-apps/tree/eab3eebc6b4eba86764a114ed6c51ecd0d7bea8e)
 and tag `camera-lens16-api37-20261107`.
 Its recipe is `configs/oem-addons-lens16-24.0.json` in that repository.
-The ROM and kernel source versions above still describe the shipped OTA.
+This tag covers the earlier Lens update for Native25.
