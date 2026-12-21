@@ -4,7 +4,7 @@
 
 The [Native28 source changes](source/native28/README.md) apply to the [Native25 source kit](source/lineage-24.0/README.md). The [release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-rmx3301-native28-20261219) includes both. Native28 keeps the same manifest pins and adds seven patches and an updated stock file list.
 
-[Camera and Photos alpha9](INSTALL.md#optional-realme-apps) include the [front Night SDK change and build steps](https://github.com/wjdob/realmegt2pro-oem-apps/blob/lineage-24.0/FRONT_NIGHT.md). [App checksums](SHA256SUMS-alpha9) cover the add-ons. [ROM checksums](SHA256SUMS) cover the original release.
+[Camera and Photos alpha9](INSTALL.md#optional-realme-apps) include the [front Night SDK change and build steps](https://github.com/wjdob/realmegt2pro-oem-apps/blob/lineage-24.0/FRONT_NIGHT.md). The [R2 recovery helper](https://github.com/wjdob/realmegt2pro-oem-apps/blob/a090c69373572a5648716292b7209964c9a73c61/tools/oem_addons/map_logical.cpp) and [package recipe](https://github.com/wjdob/realmegt2pro-oem-apps/blob/a090c69373572a5648716292b7209964c9a73c61/tools/revise_recovery_mapper37.py) cover the installer update. See the [R2 checksums](SHA256SUMS-alpha9-r2) or [original alpha9 checksums](SHA256SUMS-alpha9). [ROM checksums](SHA256SUMS) cover the original release.
 
 ## Native25 source repositories
 

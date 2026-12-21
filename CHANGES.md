@@ -13,6 +13,8 @@ the foundation. Original authors retain credit. [Sources](SOURCES.md) lists exac
 
 ## Optional Camera and Photos alpha9
 
+**R2** updates the recovery installer. Thanks to the [issue #26 report](https://github.com/wjdob/lineageos-realmegt2pro/issues/26) for identifying the missing vbmeta state. The installer accepts Android’s [orange boot state](https://source.android.com/docs/security/features/verifiedboot/boot-flow) on matching Native28 devices when that property is absent. It still stops on conflicting reports.
+
 Realme supplies the front Night profiles. The [Camera SDK patch](https://github.com/wjdob/realmegt2pro-oem-apps/blob/lineage-24.0/FRONT_NIGHT.md) selects the four-stream profile and clears the request for the extra noise-reduction stream. Android keeps its normal buffer checks. Photos shares the updated library and adds previews for Camera images in Recently deleted.
 
 ## Earlier work
