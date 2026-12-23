@@ -1,0 +1,236 @@
+--- a/packages/SystemUI/src/com/android/systemui/doze/DozeHost.java
++++ b/packages/SystemUI/src/com/android/systemui/doze/DozeHost.java
+@@ -35,6 +35,12 @@
+     void dozeTimeTick();
+     boolean isPowerSaveActive();
+     boolean isPulsingBlocked();
++
++    /** A fingerprint wake has ended dozing while the pulse is still being dismissed. */
++    default boolean isPulsingFingerprintWake() {
++        return false;
++    }
++
+     boolean isProvisioned();
+ 
+     /**
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/DozeServiceHost.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/DozeServiceHost.java
+@@ -22,6 +22,7 @@
+ import android.annotation.NonNull;
+ import android.content.Context;
+ import android.graphics.Point;
++import android.hardware.biometrics.BiometricSourceType;
+ import android.hardware.display.AmbientDisplayConfiguration;
+ import android.os.Bundle;
+ import android.os.PowerManager;
+@@ -400,6 +401,14 @@
+     }
+ 
+     @Override
++    public boolean isPulsingFingerprintWake() {
++        if (mStatusBarStateController.isDozing()) return false;
++        BiometricUnlockController controller = mBiometricUnlockControllerLazy.get();
++        return controller.getMode() == BiometricUnlockController.MODE_WAKE_AND_DISMISS_PULSING
++                && controller.getBiometricType() == BiometricSourceType.FINGERPRINT;
++    }
++
++    @Override
+     public boolean isPulsingBlocked() {
+         return mBiometricUnlockControllerLazy.get().getMode()
+                 == BiometricUnlockController.MODE_WAKE_AND_DISMISS;
+--- a/packages/SystemUI/src/com/android/systemui/doze/DozeScreenState.java
++++ b/packages/SystemUI/src/com/android/systemui/doze/DozeScreenState.java
+@@ -72,6 +72,13 @@
+      * the display state transitions from ON => DOZE.
+      */
+     public static final int UDFPS_DISPLAY_STATE_DELAY = 1200;
++
++    // A quick-pickup pulse can finish just before the biometric wake reaches PowerManager.
++    // Bound the wait for FINISH if that wake is interrupted.
++    private static final long PICKUP_WAKE_TIMEOUT_MS = 250;
++    @Nullable private DozeMachine mMachine;
++    private boolean mPickupWake;
++    @Nullable private Runnable mPendingPickupOff;
+ 
+     private final DozeMachine.Service mDozeService;
+     private final Handler mHandler;
+@@ -129,7 +136,34 @@
+     }
+ 
+     @Override
++    public void setDozeMachine(DozeMachine machine) {
++        mMachine = machine;
++    }
++
++    private void cancelPickupOff() {
++        if (mPendingPickupOff == null) return;
++        mHandler.removeCallbacks(mPendingPickupOff);
++        mPendingPickupOff = null;
++        mWakeLock.setAcquired(false);
++    }
++
++    private void deferPickupOff() {
++        mWakeLock.setAcquired(true);
++        Runnable off = new Runnable() {
++            @Override
++            public void run() {
++                if (mPendingPickupOff != this) return;
++                mPendingPickupOff = null;
++                applyScreenState(Display.STATE_OFF);
++            }
++        };
++        mPendingPickupOff = off;
++        if (!mHandler.postDelayed(off, PICKUP_WAKE_TIMEOUT_MS)) off.run();
++    }
++
++    @Override
+     public void destroy() {
++        cancelPickupOff();
+         mAuthController.removeCallback(mAuthControllerCallback);
+     }
+ 
+@@ -137,6 +171,13 @@
+     public void transitionTo(DozeMachine.State oldState, DozeMachine.State newState) {
+         int screenState = newState.screenState(mParameters);
+         mDozeHost.cancelGentleSleep();
++        cancelPickupOff();
++        // getPulseReason() is valid during PULSE_DONE and cleared on the next transition.
++        boolean deferOff = mPickupWake && oldState == DOZE_PULSE_DONE && newState == DOZE;
++        mPickupWake = oldState == DozeMachine.State.DOZE_PULSING_WITHOUT_UI
++                && newState == DOZE_PULSE_DONE && mMachine != null
++                && mMachine.getPulseReason() == DozeLog.REASON_SENSOR_QUICK_PICKUP
++                && mDozeHost.isPulsingFingerprintWake();
+ 
+         if (newState == DozeMachine.State.FINISH) {
+             // Make sure not to apply the screen state after DozeService was destroyed.
+@@ -154,6 +195,10 @@
+         }
+ 
+         final boolean messagePending = mHandler.hasCallbacks(mApplyPendingScreenState);
++        if (deferOff && screenState == Display.STATE_OFF && !messagePending) {
++            deferPickupOff();
++            return;
++        }
+         final boolean pulseEnding = oldState == DOZE_PULSE_DONE && newState.isAlwaysOn();
+         final boolean turningOn = (oldState == DOZE_AOD_PAUSED || oldState == DOZE)
+                 && newState.isAlwaysOn();
+--- a/packages/SystemUI/multivalentTests/src/com/android/systemui/doze/DozeScreenStateTest.java
++++ b/packages/SystemUI/multivalentTests/src/com/android/systemui/doze/DozeScreenStateTest.java
+@@ -331,6 +331,73 @@
+         assertEquals(Display.STATE_DOZE_SUSPEND, mServiceFake.screenState);
+     }
+ 
++    private void finishHiddenPulse(int reason, boolean fingerprintWake) {
++        DozeMachine machine = org.mockito.Mockito.mock(DozeMachine.class);
++        when(machine.getPulseReason()).thenReturn(reason);
++        mScreen.setDozeMachine(machine);
++        when(mDozeHost.isPulsingFingerprintWake()).thenReturn(fingerprintWake);
++        mHandlerFake.setMode(QUEUEING);
++        mScreen.transitionTo(DOZE, DOZE_REQUEST_PULSE);
++        mScreen.transitionTo(DOZE_REQUEST_PULSE, DozeMachine.State.DOZE_PULSING_WITHOUT_UI);
++        mHandlerFake.dispatchQueuedMessages();
++        assertEquals(Display.STATE_ON, mServiceFake.screenState);
++        mScreen.transitionTo(DozeMachine.State.DOZE_PULSING_WITHOUT_UI, DOZE_PULSE_DONE);
++        mScreen.transitionTo(DOZE_PULSE_DONE, DOZE);
++    }
++
++    @Test
++    public void quickPickupFingerprintWake_finishCancelsPendingOff() {
++        finishHiddenPulse(DozeLog.REASON_SENSOR_QUICK_PICKUP, true);
++        assertEquals(Display.STATE_ON, mServiceFake.screenState);
++        assertTrue(mWakeLock.isHeld());
++        mScreen.transitionTo(DOZE, FINISH);
++        mHandlerFake.dispatchQueuedMessages();
++        assertEquals(Display.STATE_ON, mServiceFake.screenState);
++        assertFalse(mWakeLock.isHeld());
++    }
++
++    @Test
++    public void quickPickupFingerprintWake_interruptedWakeFallsBackToOff() {
++        finishHiddenPulse(DozeLog.REASON_SENSOR_QUICK_PICKUP, true);
++        assertEquals(Display.STATE_ON, mServiceFake.screenState);
++        mHandlerFake.dispatchQueuedMessages();
++        assertEquals(Display.STATE_OFF, mServiceFake.screenState);
++        assertFalse(mWakeLock.isHeld());
++    }
++
++    @Test
++    public void quickPickupFingerprintWake_destroyCancelsPendingOff() {
++        finishHiddenPulse(DozeLog.REASON_SENSOR_QUICK_PICKUP, true);
++        mScreen.destroy();
++        mHandlerFake.dispatchQueuedMessages();
++        assertEquals(Display.STATE_ON, mServiceFake.screenState);
++        assertFalse(mWakeLock.isHeld());
++    }
++
++    @Test
++    public void quickPickupFingerprintWake_newPulseSupersedesPendingOff() {
++        finishHiddenPulse(DozeLog.REASON_SENSOR_QUICK_PICKUP, true);
++        mScreen.transitionTo(DOZE, DOZE_REQUEST_PULSE);
++        mScreen.transitionTo(DOZE_REQUEST_PULSE, DOZE_PULSING);
++        mHandlerFake.dispatchQueuedMessages();
++        assertEquals(Display.STATE_ON, mServiceFake.screenState);
++        assertFalse(mWakeLock.isHeld());
++    }
++
++    @Test
++    public void quickPickupTimeout_screenOffImmediately() {
++        finishHiddenPulse(DozeLog.REASON_SENSOR_QUICK_PICKUP, false);
++        assertEquals(Display.STATE_OFF, mServiceFake.screenState);
++        assertFalse(mWakeLock.isHeld());
++    }
++
++    @Test
++    public void udfpsLongPress_screenOffUnchanged() {
++        finishHiddenPulse(DozeLog.REASON_SENSOR_UDFPS_LONG_PRESS, true);
++        assertEquals(Display.STATE_OFF, mServiceFake.screenState);
++        assertFalse(mWakeLock.isHeld());
++    }
++
+     @Test
+     public void authCallbackRemovedOnDestroy() {
+         mScreen.destroy();
+--- a/packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/phone/DozeServiceHostTest.java
++++ b/packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/phone/DozeServiceHostTest.java
+@@ -17,6 +17,7 @@
+ package com.android.systemui.statusbar.phone;
+ 
+ import static org.junit.Assert.assertFalse;
++import static org.junit.Assert.assertTrue;
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.anyInt;
+ import static org.mockito.ArgumentMatchers.eq;
+@@ -30,6 +31,7 @@
+ 
+ import android.content.Context;
+ import android.graphics.Point;
++import android.hardware.biometrics.BiometricSourceType;
+ import android.hardware.display.AmbientDisplayConfiguration;
+ import android.os.PowerManager;
+ import android.testing.TestableLooper.RunWithLooper;
+@@ -113,6 +115,25 @@
+     private Context mContextSpy;
+     private KosmosJavaAdapter mKosmos;
+ 
++    @Test
++    public void pulsingFingerprintWake_requiresFingerprintModeAndExitFromDoze() {
++        when(mBiometricUnlockController.getMode()).thenReturn(
++                BiometricUnlockController.MODE_WAKE_AND_DISMISS_PULSING);
++        when(mBiometricUnlockController.getBiometricType())
++                .thenReturn(BiometricSourceType.FINGERPRINT);
++        when(mStatusBarStateController.isDozing()).thenReturn(true);
++        assertFalse(mDozeServiceHost.isPulsingFingerprintWake());
++        when(mStatusBarStateController.isDozing()).thenReturn(false);
++        assertTrue(mDozeServiceHost.isPulsingFingerprintWake());
++        when(mBiometricUnlockController.getBiometricType()).thenReturn(BiometricSourceType.FACE);
++        assertFalse(mDozeServiceHost.isPulsingFingerprintWake());
++        when(mBiometricUnlockController.getBiometricType())
++                .thenReturn(BiometricSourceType.FINGERPRINT);
++        when(mBiometricUnlockController.getMode()).thenReturn(
++                BiometricUnlockController.MODE_WAKE_AND_DISMISS);
++        assertFalse(mDozeServiceHost.isPulsingFingerprintWake());
++    }
++
+     @Before
+     public void setup() {
+         MockitoAnnotations.initMocks(this);

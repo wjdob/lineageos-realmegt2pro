@@ -1,0 +1,12 @@
+Realme GT2 Pro GNSS L5 recovery candidate
+
+NVBK format and multiband setting: Rapper_skull's realme_gps_l5_enabler
+bdec3a145e803c48f28e020f8ff3edafd6ae9883 and libnvbk
+9801184c01f5b6728522cef22efed24c115cb71b, Apache License 2.0.
+
+This project's additions: independent bounded full-image parser, exact original
+backup binding, two-slot recovery transactions, durable undo records, refusal and
+restore checks, and host backup verification. No per-device NV image is included.
+
+The helper uses the existing recovery's BoringSSL and C++ runtime. Those libraries
+remain on the device and are not copied into this package.

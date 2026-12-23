@@ -1,0 +1,12 @@
+--- a/device.mk
++++ b/device.mk
+@@ -91,6 +91,9 @@
+ PRODUCT_SOONG_NAMESPACES += \
+     $(LOCAL_PATH)
+ 
++# Optional GNSS maintenance command, available only in recovery.
++PRODUCT_PACKAGES += realme-gnss-l5
++
+ # Inherit from the common OEM chipset makefile.
+ $(call inherit-product, device/oneplus/sm8450-common/common.mk)
+ 

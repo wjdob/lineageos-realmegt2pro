@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "base": [
+    "source/lineage-24.0",
+    "source/native28"
+  ],
+  "base_public_commit": "83d5a3ea30dcf308fb6ceb71c9f236284c6c5602",
+  "rom_source_commit": "2aea68cacb3beae10c39b321867e6449064213cd",
+  "files": [
+    {
+      "path": "licenses/gnss-l5-upstream.LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "patches/experimental/0010-systemui-quick-pickup-fingerprint-wake.patch",
+      "sha256": "036b7a0f67aa1bb5e7adab07a8b1235db5130c9b43d37f1c57bbe8f4dfcdbe1a",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "patches/experimental/0011-system-only-backuptool.patch",
+      "sha256": "75f6b6fb6e8a28c17e6570b4fd15b9c17db8b54f8b9064daa62c423ff30002d6",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "patches/experimental/0012-recovery-gnss-l5.patch",
+      "sha256": "e4349df3685339cd94a79f7ecfc2d0d4e5b5e97f604e9ffd20cea4f108576058",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "patches/experimental/0013-systemui-clear-udfps-surface.patch",
+      "sha256": "925442187dc676d2f9be445af8a9b5edbc8350d42c3ddc518952571986cb3a7d",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/build/recipe-24.0.json",
+      "sha256": "49f5a712277e3b3977eb862f98e48c9dfc5cdc83b18732ebe0ae43d7e56c3604",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/Android.bp",
+      "sha256": "ff0df1b7e866e5c47b1a0abbe4b202cb6cc92575049e6a3b8510f5c0a0d1501a",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/Bindings.h",
+      "sha256": "5a29f8583c4a82842fa1677cd9f918b41e31fae7880cadfe4f8f28fc485af27e",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/GnssNvbkPatch.cpp",
+      "sha256": "9f5d7c1ebc5a1924ced8e51df00571b2986bfd71bba8800aca8c9c3d8cc8b978",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/GnssNvbkPatch.h",
+      "sha256": "e19c3f221f3b67d6f1762f81ae023a18798b5d624e5b44136d887558c4a7e231",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/NOTICE.txt",
+      "sha256": "33ca6bddad12b07776a11794ff5d5fc36f27e2123be2c071e927d7539c9da4c7",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/Posix.cpp",
+      "sha256": "e191c229c72b461ab841f2e4d7dbece06dd8965f838a23f6f3104cc83df3cca2",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/Posix.h",
+      "sha256": "e25b4074afa0bdfad72e15400a92c136d56672cb75dfe05f8315bfc4e249b908",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/Transaction.cpp",
+      "sha256": "33c625d4b174666ddae20c616d86286b496187da7a41095716bc491d90165609",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/Transaction.h",
+      "sha256": "ac386f47e058f6b3e309c3b9acc38eef3382df4d75fdc3c659ef7dfec8d30e85",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/gnss_l5_recovery/main.cpp",
+      "sha256": "d801a80a44df121ab13624924fd8b1d2493bbab16f1d8af569256fe81aa268b0",
+      "source_commit": "2aea68cacb3beae10c39b321867e6449064213cd"
+    },
+    {
+      "path": "tools/retouch_order.py",
+      "sha256": "fd29cc219cb42836419368f322a1e835cb2b8b28c292fccab5d446a64c95f0d9",
+      "purpose": "Release-only version of the colour matching change"
+    },
+    {
+      "path": "tools/rebind_alpha9.py",
+      "sha256": "eaf9b85c52c1c51e69cf040e1e246293b66bcad776ee94cce396c9bdfd2f827d",
+      "purpose": "Native29 alpha9 installer recipe"
+    }
+  ]
+}

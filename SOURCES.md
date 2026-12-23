@@ -1,10 +1,18 @@
 # Sources and credits
 
+## Native29
+
+[Source changes and build checks](source/native29/README.md) · [Release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-rmx3301-native29-20261222) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz) · [Checksums](SHA256SUMS)
+
+Native29 uses the same pinned trees as Native28. The [four new patches](source/native29/patches/experimental) cover SystemUI, the updater and the recovery L5 tool. The [camera library change](source/native29/tools/retouch_order.py) uses the .1410 retouch library.
+
+The [Native29 installer recipe](source/native29/tools/rebind_alpha9.py) updates the system and recovery checks in the [Native28 alpha9 R2 packages](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native28-20261219). The [app file checksums](SHA256SUMS-alpha9-native29) cover the new ZIPs.
+
 ## Native28
 
 The [Native28 source changes](source/native28/README.md) apply to the [Native25 source kit](source/lineage-24.0/README.md). The [release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-rmx3301-native28-20261219) includes both. Native28 keeps the same manifest pins and adds seven patches and an updated stock file list.
 
-[Camera and Photos alpha9](INSTALL.md#optional-realme-apps) include the [front Night SDK change and build steps](https://github.com/wjdob/realmegt2pro-oem-apps/blob/lineage-24.0/FRONT_NIGHT.md). The [R2 recovery helper](https://github.com/wjdob/realmegt2pro-oem-apps/blob/a090c69373572a5648716292b7209964c9a73c61/tools/oem_addons/map_logical.cpp) and [package recipe](https://github.com/wjdob/realmegt2pro-oem-apps/blob/a090c69373572a5648716292b7209964c9a73c61/tools/revise_recovery_mapper37.py) cover the installer update. See the [R2 checksums](SHA256SUMS-alpha9-r2) or [original alpha9 checksums](SHA256SUMS-alpha9). [ROM checksums](SHA256SUMS) cover the original release.
+[Native28 Camera and Photos alpha9](https://github.com/wjdob/lineageos-realmegt2pro/blob/83d5a3ea30dcf308fb6ceb71c9f236284c6c5602/INSTALL.md#optional-realme-apps) include the [front Night SDK change and build steps](https://github.com/wjdob/realmegt2pro-oem-apps/blob/lineage-24.0/FRONT_NIGHT.md). The [R2 recovery helper](https://github.com/wjdob/realmegt2pro-oem-apps/blob/a090c69373572a5648716292b7209964c9a73c61/tools/oem_addons/map_logical.cpp) and [package recipe](https://github.com/wjdob/realmegt2pro-oem-apps/blob/a090c69373572a5648716292b7209964c9a73c61/tools/revise_recovery_mapper37.py) cover the installer update. See the [R2 checksums](SHA256SUMS-alpha9-r2) or [original alpha9 checksums](SHA256SUMS-alpha9). [Native28 ROM checksums](https://github.com/wjdob/lineageos-realmegt2pro/blob/lineage-24.0-rmx3301-native28-20261219/SHA256SUMS) cover the original release.
 
 ## Native25 source repositories
 
@@ -34,7 +42,7 @@ remain available for inspecting the release.
 
 ## Kernel
 
-Native28 uses **Linux 5.10.246-gki-g914935583f0c-dirty**, based on pjgowtham's SM8450 work.
+Native29 and Native28 use **Linux 5.10.246-gki-g914935583f0c-dirty**, based on pjgowtham's SM8450 work.
 
 | Tree | Revision |
 | --- | --- |
@@ -42,7 +50,7 @@ Native28 uses **Linux 5.10.246-gki-g914935583f0c-dirty**, based on pjgowtham's S
 | [Device trees](https://github.com/pjgowtham/android_kernel_oneplus_sm8450-devicetrees/tree/d8f3eb3fe8f98facd9669aa97d1247f6580e1e58) | `d8f3eb3fe8f98facd9669aa97d1247f6580e1e58` |
 | [Modules](https://github.com/pjgowtham/android_kernel_oneplus_sm8450-modules/tree/ca1104519fcb7e769129e75458a9da4833bcc751) | `ca1104519fcb7e769129e75458a9da4833bcc751` |
 
-Download the [complete kernel source archive](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/kernel-source-RMX3301-native28.tar.gz).
+Download the [complete kernel source archive](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz).
 It includes all three trees, license texts, the applied trusted-app memory change,
 the three USB-C changes and the build configuration. See `release/kernel_configs.txt`,
 `release/kernel_version.txt` and `release/kernel-pins.json` inside the archive.
@@ -66,7 +74,7 @@ Common vendor inputs also use [Arman-ATI](https://github.com/Arman-ATI/proprieta
 
 Original licenses and copyright notices remain in place. OEM apps, libraries,
 models and assets retain their owners' rights. Extract proprietary inputs from
-your own matching firmware. Signing keys are supplied separately.
+your own matching firmware. Use your own signing keys.
 
 ## Contributions
 

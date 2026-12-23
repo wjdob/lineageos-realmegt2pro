@@ -1,35 +1,34 @@
-# Native28 beta
+# Native29 beta
 
-Unofficial LineageOS 24.0 / Android 17 for Realme GT2 Pro. Tested with a no-wipe update from Native27 on a Chinese-market RMX3300 running RMX3301 TW .1410 firmware.
+Unofficial LineageOS 24.0 (Android 17) for the Realme GT2 Pro. This release uses the second Native29 build (r2), `RMX3301.1797970603.a806750bc112`.
 
-## What changed since Native25
+## Changes since Native28
 
-- The **VoLTE** fix sets the Oplus modem property early enough for Android to find the Qualcomm IMS apps when the bootloader reports support. Thanks to the [China Unicom report](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) for pointing out the property.
-- The kernel now rechecks **USB-C** connections after rapid reconnects. A powered AUX splitter worked on a repeat test. Intermittent failures need more testing.
-- The ROM includes the stock **camera** image scaler and skin mask. Rear Night photos and ordinary shots with the low-light countdown had normal colours on Native26c and Native27. The same rear camera checks are pending on Native28.
+- **Fingerprint unlock.** Android now clears the overlay before drawing the sensor indicator. Touching the sensor just after turning the display off unlocked the test phone without [the white flash](https://github.com/wjdob/lineageos-realmegt2pro/issues/28). Quick pickup still works.
+- **Realme Camera** now matches skin colours before blending a retouched selfie. This addresses the white square around faces without reducing Skin texture.
+- **Local updates** back up optional apps from the system partition once. This avoids the failed second attempt on the vendor partition.
+- **Recovery** includes an optional [L5 GNSS tool](https://github.com/wjdob/lineageos-realmegt2pro/issues/17). Installing the ROM leaves both slots' GNSS settings unchanged.
 
-## Native28 test results
+## Updating
 
-- IMS registered before the first unlock on Freedom Mobile in Canada. Incoming and outgoing calls stayed on LTE with audio both ways. The existing VoLTE override was on. Carrier settings stayed unchanged.
-- The [Jio reporter](https://github.com/wjdob/lineageos-realmegt2pro/issues/27) confirmed IMS registration on Native28.
-- PIN, fingerprint, apps, media, Play Store sign-in, video with sound and a screen-off notification all worked.
-- Google apps, Camera alpha7 and Photos alpha8 survived the update together. All 38 checked app settings matched.
+[Back up and use Local update](INSTALL.md#updates-and-app-data) with `lineage-24.0-RMX3301-native29.zip`. If your phone already reports the build number above, you're up to date.
 
-## Optional Camera and Photos alpha9
+The test phone went from Native28 to the first Native29 build, then to r2. Both updates kept data, Google apps, Camera alpha9 and Photos alpha9. PIN, fingerprint unlock, apps and media worked after the update. IMS registered for voice on Freedom Mobile in Canada.
 
-[Alpha9 R2](INSTALL.md#optional-realme-apps) addresses the [recovery identity error](https://github.com/wjdob/lineageos-realmegt2pro/issues/26) on phones that report an unlocked bootloader through the orange boot state alone. The installer passed offline tests. Confirmation on an affected phone is pending. The ROM, recovery and installed alpha9 apps are unchanged.
+Skin texture at 0, Default and 100 produced normal selfies in dim light on the first Native29 build. The same processing library ships in r2.
 
-On Native28, upgrading Camera alpha7 and Photos alpha8 to alpha9 kept all 38 checked settings. Front Night worked after repeated switches and reopening Camera. A selfie saved and opened with normal colours. Rear Photo, the newest thumbnail and Markup **Save copy** also worked.
+## Optional apps
 
-Fresh installs, upgrades from public alpha6, removal and rollback have only been tested offline. The **Open Photo** fallback still needs a phone test.
+Keep existing alpha9 apps. For a new installation or an upgrade from alpha6, use the [Camera and Photos packages for Native29](INSTALL.md#optional-realme-apps). These ZIPs keep the [alpha9 R2 recovery identity checks](https://github.com/wjdob/lineageos-realmegt2pro/issues/26) and check for the new ROM and recovery. The apps themselves are unchanged.
 
-## Known issues and test limits
+## Test limits and known issues
 
-- Outgoing calls after a clean install on [China Unicom](https://github.com/wjdob/lineageos-realmegt2pro/issues/25) still need confirmation. Jio calls, dual SIM calling, roaming and fallback remain unverified.
-- Clean installs, direct updates from Native25 or Android 16, downgrades and [other app combinations](https://github.com/wjdob/lineageos-realmegt2pro/issues/5) remain untested.
-- Setting **Skin texture** to **0** avoided a white square around faces with screen flash on or off.
+- A direct update from Native28 to r2, a clean install, [other app combinations](https://github.com/wjdob/lineageos-realmegt2pro/issues/5) and rollback still need device tests. The new app installers and removers passed offline checks only.
+- The fingerprint flash was intermittent. Please [report any recurrence](https://github.com/wjdob/lineageos-realmegt2pro/issues/28) with the build number and wake sequence.
+- Outgoing calls after a clean install on [China Unicom](https://github.com/wjdob/lineageos-realmegt2pro/issues/25), dual SIM calling and roaming remain unverified. Incoming and outgoing VoLTE worked on Freedom Mobile on Native28.
+- USB-C audio after reconnecting a powered splitter needs more testing. Peak SuperVOOC power and outdoor L5 reception remain unverified on this build.
+- NFC worked on the test phone. Google Wallet payments remain a separate limitation.
 - Realme Photos needs the OEM privacy service for photo locking. Some share targets show duplicate or missing names.
-- Peak SuperVOOC power, NFC and outdoor L5 reception remain unverified on this build. The ROM preserves existing GNSS settings. It doesn't apply the [L5 patch](https://github.com/wjdob/lineageos-realmegt2pro/issues/17).
 
 ## Security
 

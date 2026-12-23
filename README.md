@@ -2,11 +2,11 @@
 
 Unofficial **LineageOS 24.0 (Android 17)** port for the Realme GT2 Pro (`ferrari`).
 
-**[Download Native28 beta](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native28-20261219)** · [Install or update](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native28-20261219/kernel-source-RMX3301-native28.tar.gz)
+**[Download Native29 beta](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native29-20261222)** · [Install or update](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz)
 
-Native28 fixes IMS startup and updates USB-C reconnect handling. Incoming and outgoing VoLTE calls worked on Freedom Mobile in Canada. The ROM also includes the stock camera image scaler and skin mask.
+Native29 fixes the white flash during fingerprint unlock and the white square in retouched selfies. It also corrects how the updater backs up optional apps. [What changed](CHANGES.md#native29-since-native28)
 
-[Android 16 downloads and guide](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-23.2)
+GitHub labels [Android 16 (Package-23b)](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-23.2) as Latest. For Android 17, use Native29 above.
 
 ## Device and firmware
 
@@ -18,23 +18,22 @@ Native28 fixes IMS startup and updates USB-C reconnect handling. Incoming and ou
 | Development handset | RMX3300, Chinese-market model |
 | Firmware baseline | RMX3301, project 21631, TW `RMX3301_15.0.0.1410(EX01)` |
 
-The RMX3301 filenames refer to the firmware on the RMX3300 test phone. Other regions may work. Check that your firmware and partition layout match before flashing.
+The downloads use the firmware name (RMX3301). The test phone shipped as an RMX3300 and was later converted to Taiwanese firmware. Other regions may work. Check your firmware and partition layout before flashing.
 
 ## Quick start
 
-- If you use **Native27**, back up first and use [Local update](INSTALL.md#updates-and-app-data) with the ROM ZIP. The tested upgrade kept apps and data. Direct upgrades from Native25 remain untested.
-- For a **first install**, read the [backup and FRP steps](INSTALL.md#backups-and-bootloader). Flash the matching support images, enter recovery, format data and sideload the ROM. **Formatting erases internal storage.**
-- For **Google apps**, install Android 17 ARM64 MindTheGapps in recovery before the first Android boot.
-- [**Realme Camera and Photos alpha9 R2**](INSTALL.md#optional-realme-apps) include the front Night fix and a revised installer for the recovery identity error. Existing alpha9 users can keep their apps. Clock is optional too.
+| Starting point | What to do |
+| --- | --- |
+| Running Native28 | Back up first. Select the ROM ZIP in [Local update](INSTALL.md#updates-and-app-data). The [tested update path](RELEASE_NOTES.md#updating) included an intermediate build. |
+| First install | Read [backups and FRP](INSTALL.md#backups-and-bootloader), then follow the [installation steps](INSTALL.md#first-installation). **Formatting data erases internal storage.** |
+| Adding Google apps | On a fresh install, sideload Android 17 ARM64 MindTheGapps before the first Android boot. |
+| Adding Realme apps | Choose the [Camera and Photos ZIPs](INSTALL.md#optional-realme-apps) ending in `-native29.zip`. If you already have alpha9, keep it. Clock installs separately. |
 
 **Keep the bootloader unlocked.** Relocking with custom or mismatched images can brick the phone. Read the [security notes](RELEASE_NOTES.md#security) before installing.
 
 ## Sources and support
 
-[Sources and credits](SOURCES.md) lists the device repositories, exact release
-versions, kernel source and build instructions. This port builds on
-[pjgowtham](https://github.com/pjgowtham)'s work and LineageOS/AOSP.
-[Changes](CHANGES.md) identifies upstream contributions and project fixes.
+This port builds on LineageOS, AOSP and [pjgowtham's device work](https://github.com/pjgowtham). See [what changed](CHANGES.md) or [browse the source and build instructions](SOURCES.md).
 
 Use the [issue forms](https://github.com/wjdob/lineageos-realmegt2pro/issues/new/choose) to report a problem.
 Include the ROM/app versions and steps to reproduce it. See [reporting tips](CONTRIBUTING.md).

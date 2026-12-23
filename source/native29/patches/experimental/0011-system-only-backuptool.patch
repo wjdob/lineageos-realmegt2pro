@@ -1,0 +1,131 @@
+--- a/payload_consumer/postinstall_runner_action.cc
++++ b/payload_consumer/postinstall_runner_action.cc
+@@ -184,72 +184,66 @@
+ 
+ #ifdef __ANDROID__
+ #if !defined(__ANDROID_RECOVERY__) && defined(RUN_BACKUPTOOL)
+-  // Check the currently installed /system partition to see if it's ever
+-  // been mounted R/W. If it has, we'll run backuptool scripts for it
+-  // since we can safely assume something on the partition has been
+-  // changed and we won't be breaking verity (since it's already been
+-  // broken). If it hasn't ever been mounted R/W, we can assume that
+-  // the rom that the user is upgrading to will have everything they
+-  // need and no addon.d scripts will need to be run to retain stuff
+-  // after the upgrade.
+-  //
+-  // Use the following disk layout info to make the determination
+-  // https://ext4.wiki.kernel.org/index.php/Ext4_Disk_Layout
+-  // Super block starts from block 0, offset 0x400
+-  //   0x2C: len32 Mount time
+-  //   0x30: len32 Write time
+-  //   0x34: len16 Number of mounts since the last fsck
+-  //   0x38: len16 Magic signature 0xEF53
+-
+-  string source_path;
+-
+-  if (install_plan_.source_slot != BootControlInterface::kInvalidSlot) {
+-    boot_control_->GetPartitionDevice(partition.name, install_plan_.source_slot, &source_path);
+-  }
+-
+-  uint16_t mount_count = 0;
+-
+-  if (!source_path.empty()) {
+-    brillo::Blob chunk;
+-
+-    utils::ReadFileChunk(source_path, 0x400 + 0x34, sizeof(uint16_t), &chunk);
+-    mount_count = *reinterpret_cast<uint16_t*>(chunk.data());
+-  }
+-
+-  LOG(INFO) << source_path << " has been mounted R/W " << mount_count << " times.";
+-
+-  if (mount_count > 0) {
+-    if (!utils::SetBlockDeviceReadOnly(mountable_device, false)) {
+-      LOG(ERROR) << "Error marking the device " << mountable_device << " writeable.";
++  // addon.d lives on system. In particular vendor can be EROFS, where the
++  // ext4 mount count offset is inside the UUID. Leave its postinstall alone.
++  if (partition.name == "system" && partition.filesystem_type == "ext4" &&
++      install_plan_.source_slot != BootControlInterface::kInvalidSlot) {
++    string source_path;
++    if (!boot_control_->GetPartitionDevice(
++            partition.name, install_plan_.source_slot, &source_path) ||
++        source_path.empty()) {
++      LOG(ERROR) << "Cannot identify source system for addon.d";
+       return false;
+     }
+-    // Mount the target partition R/W
+-    LOG(INFO) << "Running backuptool scripts";
+-    utils::MountFilesystem(mountable_device, fs_mount_dir_, MS_NOATIME | MS_NODEV | MS_NODIRATIME,
+-                           partition.filesystem_type, "seclabel");
+-
+-    // Switch to a permissive domain
+-    if (setexeccon("u:r:backuptool:s0")) {
+-      LOG(ERROR) << "Failed to set backuptool context";
++
++    // Read through s_magic. Verify both images before allowing a writable
++    // target. The source mount count is the existing LineageOS heuristic.
++    const auto read_ext = [](const string& path, brillo::Blob* sb) {
++      return utils::ReadFileChunk(path, 0x400, 0x3a, sb) &&
++             sb->size() == 0x3a && (*sb)[0x38] == 0x53 && (*sb)[0x39] == 0xef;
++    };
++    brillo::Blob source;
++    if (!read_ext(source_path, &source)) {
++      LOG(ERROR) << "Unreadable or incompatible addon.d source";
+       return false;
+     }
+-
+-    // Run backuptool script
+-    int ret = system("/postinstall/system/bin/backuptool_postinstall.sh");
+-    if (ret == -1 || WEXITSTATUS(ret) != 0) {
+-      LOG(ERROR) << "Backuptool postinstall step failed. ret=" << ret;
+-    }
+-
+-    // Switch back to update_engine domain
+-    if (setexeccon(nullptr)) {
+-      LOG(ERROR) << "Failed to set update_engine context";
+-      return false;
+-    }
+-  } else {
+-    LOG(INFO) << "Skipping backuptool scripts";
+-  }
+-
+-  utils::UnmountFilesystem(fs_mount_dir_);
++    const uint16_t mount_count = source[0x34] | (source[0x35] << 8);
++    LOG(INFO) << source_path << " has been mounted R/W " << mount_count << " times.";
++    if (mount_count > 0) {
++      brillo::Blob target;
++      if (!read_ext(mountable_device, &target) ||
++          !utils::SetBlockDeviceReadOnly(mountable_device, false)) {
++        LOG(ERROR) << "Cannot prepare addon.d target";
++        return false;
++      }
++      const bool mounted = utils::MountFilesystem(
++          mountable_device, fs_mount_dir_, MS_NOATIME | MS_NODEV | MS_NODIRATIME,
++          partition.filesystem_type, "seclabel");
++      bool ok = false;
++      if (mounted && setexeccon("u:r:backuptool:s0") == 0) {
++        LOG(INFO) << "Running backuptool scripts";
++        const int ret = system("/postinstall/system/bin/backuptool_postinstall.sh");
++        const bool restored = setexeccon(nullptr) == 0;
++        ok = restored && ret != -1 && WIFEXITED(ret) && WEXITSTATUS(ret) == 0;
++        if (!ok) {
++          LOG(ERROR) << "Backuptool postinstall step or context restore failed. ret=" << ret;
++        }
++      } else {
++        LOG(ERROR) << "Failed to mount or select backuptool context";
++      }
++      if (mounted && !utils::UnmountFilesystem(fs_mount_dir_)) {
++        ok = false;
++      }
++      if (!ok) {
++        if (!utils::SetBlockDeviceReadOnly(mountable_device, true)) {
++          LOG(ERROR) << "Could not return addon.d target to read-only";
++        }
++        return false;
++      }
++    } else {
++      LOG(INFO) << "Skipping backuptool scripts";
++    }
++  }
+ #endif  // !__ANDROID_RECOVERY__ && RUN_BACKUPTOOL
+ 
+   // In Chromium OS, the postinstall step is allowed to write to the block

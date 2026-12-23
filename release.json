@@ -158,26 +158,26 @@
   "kernel_config_sha256": "e72ce945996b9ca426974f11bde2fa4ca13477b659ad4649f4640ec629a5e2dc",
   "platform_security_patch": "2026-10-01",
   "vendor_security_patch": "2025-05-01",
-  "tag": "lineage-24.0-rmx3301-native28-20261219",
-  "release_date": "2026-12-19",
-  "rom": "Native28",
+  "tag": "lineage-24.0-rmx3301-native29-20261222",
+  "release_date": "2026-12-22",
+  "rom": "Native29",
   "kernel": "5.10.246-gki-g914935583f0c-dirty",
-  "build_incremental": "RMX3301.1797682510.c4d4caf22d17",
-  "rom_source_commit": "a66761118a9d2a11762e9dde17d006881e61eee0",
+  "build_incremental": "RMX3301.1797970603.a806750bc112",
+  "rom_source_commit": "2aea68cacb3beae10c39b321867e6449064213cd",
   "source_manifest_sha256": "20c32bebf983a174d29166f6918d599097c0a5890d35adde2e85ecfbde7e851f",
-  "recipe_sha256": "c7d68dda56d9ca1da53af95c6e5f0c37a7bedf63cfb5e45ede7392aba2cc6306",
+  "recipe_sha256": "49f5a712277e3b3977eb862f98e48c9dfc5cdc83b18732ebe0ae43d7e56c3604",
   "support_images": {
     "boot.img": {
       "bytes": 201326592,
-      "sha256": "2f009619aec75f88cf971ab98aed0e9b81ef3029bf16b61d671d35019c42e316"
+      "sha256": "4570b219145f115b28c26087d9cf7dbae35eb6b30360cb7c4632a746caddb4e8"
     },
     "dtbo.img": {
       "bytes": 25165824,
-      "sha256": "9bd4256615f709b850c0b2769d7817bd8fec2bbfd694b1bbbd91de3a6217bdb5"
+      "sha256": "bd234c8cb475621b924d4475e07b7fe7b628ce9499e809a98ac3068870848639"
     },
     "recovery.img": {
       "bytes": 104857600,
-      "sha256": "338e5c2133301ca188500a0b5f7c0ec78356c49d9f043960557f565555dfebe9"
+      "sha256": "7e2c0afc2de5ec9a1bc30172e60ba73cba2da8d6c9a8e5cac9249c17e3f34bad"
     },
     "vbmeta.img": {
       "bytes": 12288,
@@ -185,32 +185,35 @@
     },
     "vbmeta_system.img": {
       "bytes": 4096,
-      "sha256": "aae501accc28850d6579f08d43405118a9b297957d3f3f0f2bf90d06845006b6"
+      "sha256": "a229dbafe8432e56bb8867462afafb9bd30b4b077c5c6e358d5c3a3a5d87afe0"
     },
     "vbmeta_vendor.img": {
       "bytes": 4096,
-      "sha256": "e1f777d3c8610b65a3afef1b66cde862447f4bb98ef25972e47650e4891cf533"
+      "sha256": "8534201a28bb2622d8de1e9ca16d828c46cd726b6ca4815c364b027a951a8634"
     },
     "vendor_boot.img": {
       "bytes": 201326592,
-      "sha256": "7e55b5bf5f40930026234a39d386498b96f43db45cdfd16c9bf5d7d2b78efb9f"
+      "sha256": "fb328fe54b21c634e9687c6db92478ed010e0940c9f3bc58d2665f79db7adc96"
     }
   },
   "tested": {
-    "update": "Native27 to Native28, no wipe",
+    "update": "Native28 to the first Native29 build, then to Native29 r2, without a wipe",
     "retained": [
       "Google apps",
-      "Camera alpha7",
-      "Photos alpha8"
+      "Camera alpha9",
+      "Photos alpha9"
     ],
-    "voice": "Incoming and outgoing VoLTE on Freedom Mobile Canada with the existing override enabled"
+    "unlock": "PIN, ordinary fingerprint unlock and immediate fingerprint wake with quick pickup enabled",
+    "voice": "IMS registered and voice capable on Freedom Mobile Canada",
+    "retouch": "Skin texture 0, Default and 100 on the first Native29 build with the same library"
   },
   "untested": [
     "Clean install",
-    "Direct upgrade from Native25 or Android 16",
-    "Public alpha6 app installers",
+    "Direct upgrade from a previous public release",
+    "Fresh optional app installation, alpha6 upgrade and removal on a phone",
+    "Individual add-on combinations",
     "Rollback",
-    "Other carriers"
+    "L5 activation on an unpatched device"
   ],
   "security_notes": [
     "Keep the bootloader unlocked.",
@@ -220,24 +223,61 @@
   "installation_effects": "13 OS partitions. Bootloader and radio firmware and GNSS NV are unchanged.",
   "assets": [
     {
-      "name": "lineage-24.0-RMX3301-native28.zip",
-      "bytes": 2139869278,
-      "sha256": "71c5870dfe6db63489b9b759bfe814009a53e8c8a7ec3a1dbe00750a1956e557"
+      "name": "lineage-24.0-RMX3301-native29.zip",
+      "bytes": 2139912837,
+      "sha256": "c55e13495b4d80c4c94fafbdbb875a9016df3d0ede334de250b6a1ad66ac5313"
     },
     {
-      "name": "recovery-RMX3301-native28.img",
+      "name": "recovery-RMX3301-native29.img",
       "bytes": 104857600,
-      "sha256": "338e5c2133301ca188500a0b5f7c0ec78356c49d9f043960557f565555dfebe9"
+      "sha256": "7e2c0afc2de5ec9a1bc30172e60ba73cba2da8d6c9a8e5cac9249c17e3f34bad"
     },
     {
-      "name": "recovery-support-RMX3301-native28.zip",
-      "bytes": 52919951,
-      "sha256": "4903e8cb60171ff8a99eb4c1468666eab792a8f0ac436ac752ae8d200d5f8562"
+      "name": "recovery-support-RMX3301-native29.zip",
+      "bytes": 52956339,
+      "sha256": "497e4c65375297df92fe73035d3e4d98c0aca778a4fc2171b84ee50de6f64d95"
     },
     {
-      "name": "kernel-source-RMX3301-native28.tar.gz",
-      "bytes": 239683732,
-      "sha256": "99500cec0ae52038d3cf38d25cb9a9d94b23b590a42dd5f68207687975166ddb"
+      "name": "kernel-source-RMX3301-native29.tar.gz",
+      "bytes": 239685106,
+      "sha256": "a50daaf9fa757d5393cd4597bbfa11d719a827080da527a284e6949db6f37066"
+    }
+  ],
+  "optional_assets": [
+    {
+      "name": "realme-photos-24.0-alpha9-api37-check-native29.zip",
+      "bytes": 69448,
+      "sha256": "04d4d977432427a4eb6ab3d6bb4971d5f70b24fe0d87eac03109c9397a06820a"
+    },
+    {
+      "name": "realme-photos-24.0-alpha9-api37-remove-native29.zip",
+      "bytes": 69448,
+      "sha256": "77000c1a2f67a5906825b956751901a8a5956d1d3b2c679ad5760732dc207092"
+    },
+    {
+      "name": "realme-camera-24.0-alpha9-api37-check-native29.zip",
+      "bytes": 70190,
+      "sha256": "a45c5ac2132fe0cdac4cbd490b75adcd7168e84d4ad31ff5b67920ec044fcab1"
+    },
+    {
+      "name": "realme-camera-24.0-alpha9-api37-remove-native29.zip",
+      "bytes": 70191,
+      "sha256": "9890f1956eb647c50d3542503502410346f835aacf4b6fa1845dd8f978bd77d0"
+    },
+    {
+      "name": "realme-camera-24.0-alpha9-api37-install-native29.zip",
+      "bytes": 186186611,
+      "sha256": "e88a97db2812ff12a4f0563fcad324fb7f36f28d508fba6ad62c843d2e6d8383"
+    },
+    {
+      "name": "realme-photos-24.0-alpha9-api37-install-native29.zip",
+      "bytes": 222883189,
+      "sha256": "7a37538aca3a969ecfb68c3e6b94b1e87cbdb6af2b7c09f7725d12c4f95566c2"
+    },
+    {
+      "name": "realme-camera-photos-24.0-alpha6-to-alpha9-api37-native29.zip",
+      "bytes": 818421198,
+      "sha256": "6dc7474c2b4f8b7df2194afadfc06b3adcd1ca9e0d9859c2ca26b322720b711f"
     }
   ]
 }

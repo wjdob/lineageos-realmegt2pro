@@ -1,0 +1,31 @@
+// Manual operator command in the standard recovery ramdisk only.
+// No init service, Android binary, OTA postinstall action or automatic write.
+license {
+    name: "realme_gnss_l5_license",
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: [
+        "LICENSE",
+        "NOTICE.txt",
+    ],
+}
+
+cc_binary {
+    name: "realme-gnss-l5",
+    licenses: ["realme_gnss_l5_license"],
+    recovery: true,
+    compile_multilib: "64",
+    srcs: [
+        "GnssNvbkPatch.cpp",
+        "Transaction.cpp",
+        "Posix.cpp",
+        "main.cpp",
+    ],
+    shared_libs: ["libcrypto"],
+    stl: "libc++",
+    cpp_std: "c++17",
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}
