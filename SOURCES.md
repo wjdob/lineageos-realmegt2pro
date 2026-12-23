@@ -2,11 +2,13 @@
 
 ## Native29
 
+The four [component repositories](#native25-source-repositories) provide the base device trees, manifest and app tools. For the December build, follow the [Native29 instructions](source/native29/README.md#verify-the-source) to include both sets of changes since Native25.
+
 [Source changes and build checks](source/native29/README.md) · [Release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-rmx3301-native29-20261222) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz) · [Checksums](SHA256SUMS)
 
 Native29 uses the same pinned trees as Native28. The [four new patches](source/native29/patches/experimental) cover SystemUI, the updater and the recovery L5 tool. The [camera library change](source/native29/tools/retouch_order.py) uses the .1410 retouch library.
 
-The [Native29 installer recipe](source/native29/tools/rebind_alpha9.py) updates the system and recovery checks in the [Native28 alpha9 R2 packages](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native28-20261219). The [app file checksums](SHA256SUMS-alpha9-native29) cover the new ZIPs.
+The [Native29 installer recipe](source/native29/tools/rebind_alpha9.py) updates the system and recovery checks in the [Native28 alpha9 R2 packages](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native28-20261219). The [installer checksums](SHA256SUMS-alpha9-native29) cover the new ZIPs.
 
 ## Native28
 

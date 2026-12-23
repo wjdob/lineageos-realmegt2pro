@@ -1,35 +1,36 @@
-# LineageOS for Realme GT2 Pro
+# LineageOS 24.0 for Realme GT2 Pro
 
-Unofficial **LineageOS 24.0 (Android 17)** port for the Realme GT2 Pro (`ferrari`).
+**Android 17 · Beta · 22 December 2026**
 
-**[Download Native29 beta](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native29-20261222)** · [Install or update](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz)
+[Download the ROM and recovery](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native29-20261222) · [Install or update](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz)
 
-Native29 fixes the white flash during fingerprint unlock and the white square in retouched selfies. It also corrects how the updater backs up optional apps. [What changed](CHANGES.md#native29-since-native28)
+This unofficial LineageOS port brings Android 17 to the Realme GT2 Pro (`ferrari`). You can use the built-in apps or add [Realme Camera, Photos and Clock](INSTALL.md#optional-realme-apps). Google apps are optional too.
 
-GitHub labels [Android 16 (Package-23b)](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-23.2) as Latest. For Android 17, use Native29 above.
+This build fixes the brief white flash during fingerprint unlock, the white square in retouched selfies and a backup error during updates. [All changes](CHANGES.md#native29-since-native28)
+
+[Android 16 and earlier Android 17 releases](releases/README.md) · [Match apps to your ROM](releases/README.md#camera-and-photos)
+
+## Quick start
+
+| Starting point | What to do |
+| --- | --- |
+| First install | [Back up your phone](INSTALL.md#backups-and-bootloader), check [FRP](INSTALL.md#frp-and-accounts) and follow the [installation steps](INSTALL.md#first-installation). **Formatting data erases internal storage.** |
+| Updating from Native28 | Back up first. Select the ROM ZIP in [Local update](INSTALL.md#updates-and-app-data). The [test phone](RELEASE_NOTES.md#updating) updated through an intermediate build. |
+| Already on Native29 r2 | You're up to date if the build number is `RMX3301.1797970603.a806750bc112`. Keep any installed alpha9 apps. |
+
+**Keep the bootloader unlocked.** Relocking with custom or mismatched images can brick the phone. Read the [security notes](RELEASE_NOTES.md#security) before installing.
 
 ## Device and firmware
 
 | Item | Version |
 | --- | --- |
-| ROM | LineageOS 24.0, Android 17, API 37 |
+| Release | Native29 r2, API 37 |
 | Kernel | Linux 5.10.246 |
 | Android / vendor security patch | 2026-10-01 / 2025-05-01 |
 | Development handset | RMX3300, Chinese-market model |
 | Firmware baseline | RMX3301, project 21631, TW `RMX3301_15.0.0.1410(EX01)` |
 
 The downloads use the firmware name (RMX3301). The test phone shipped as an RMX3300 and was later converted to Taiwanese firmware. Other regions may work. Check your firmware and partition layout before flashing.
-
-## Quick start
-
-| Starting point | What to do |
-| --- | --- |
-| Running Native28 | Back up first. Select the ROM ZIP in [Local update](INSTALL.md#updates-and-app-data). The [tested update path](RELEASE_NOTES.md#updating) included an intermediate build. |
-| First install | Read [backups and FRP](INSTALL.md#backups-and-bootloader), then follow the [installation steps](INSTALL.md#first-installation). **Formatting data erases internal storage.** |
-| Adding Google apps | On a fresh install, sideload Android 17 ARM64 MindTheGapps before the first Android boot. |
-| Adding Realme apps | Choose the [Camera and Photos ZIPs](INSTALL.md#optional-realme-apps) ending in `-native29.zip`. If you already have alpha9, keep it. Clock installs separately. |
-
-**Keep the bootloader unlocked.** Relocking with custom or mismatched images can brick the phone. Read the [security notes](RELEASE_NOTES.md#security) before installing.
 
 ## Sources and support
 

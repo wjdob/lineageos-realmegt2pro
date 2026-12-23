@@ -1,19 +1,19 @@
-# Native29 beta
+# Android 17 beta · 22 December 2026
 
-Unofficial LineageOS 24.0 (Android 17) for the Realme GT2 Pro. This release uses the second Native29 build (r2), `RMX3301.1797970603.a806750bc112`.
+[LineageOS 24.0 for Realme GT2 Pro](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native29-20261222) · Native29 r2 · `RMX3301.1797970603.a806750bc112`
 
 ## Changes since Native28
 
-- **Fingerprint unlock.** Android now clears the overlay before drawing the sensor indicator. Touching the sensor just after turning the display off unlocked the test phone without [the white flash](https://github.com/wjdob/lineageos-realmegt2pro/issues/28). Quick pickup still works.
-- **Realme Camera** now matches skin colours before blending a retouched selfie. This addresses the white square around faces without reducing Skin texture.
-- **Local updates** back up optional apps from the system partition once. This avoids the failed second attempt on the vendor partition.
-- **Recovery** includes an optional [L5 GNSS tool](https://github.com/wjdob/lineageos-realmegt2pro/issues/17). Installing the ROM leaves both slots' GNSS settings unchanged.
+- Unlocking immediately after screen-off no longer showed [the white flash](https://github.com/wjdob/lineageos-realmegt2pro/issues/28) on the test phone. Quick pickup stayed on.
+- Realme Camera keeps the selected Skin texture strength without leaving a white square around faces in dim light.
+- Local update backs up optional apps once. This avoids a second backup attempt on the read-only vendor partition.
+- Recovery includes an optional [L5 GNSS tool](https://github.com/wjdob/lineageos-realmegt2pro/issues/17). Installing the ROM leaves both slots' GNSS settings unchanged.
 
 ## Updating
 
 [Back up and use Local update](INSTALL.md#updates-and-app-data) with `lineage-24.0-RMX3301-native29.zip`. If your phone already reports the build number above, you're up to date.
 
-The test phone went from Native28 to the first Native29 build, then to r2. Both updates kept data, Google apps, Camera alpha9 and Photos alpha9. PIN, fingerprint unlock, apps and media worked after the update. IMS registered for voice on Freedom Mobile in Canada.
+The test phone went from Native28 to an intermediate Native29 build, then to r2. Both updates kept data, Google apps, Camera alpha9 and Photos alpha9. PIN, fingerprint unlock, apps and media worked after the update. IMS registered for voice on Freedom Mobile in Canada.
 
 Skin texture at 0, Default and 100 produced normal selfies in dim light on the first Native29 build. The same processing library ships in r2.
 
@@ -23,7 +23,7 @@ Keep existing alpha9 apps. For a new installation or an upgrade from alpha6, use
 
 ## Test limits and known issues
 
-- A direct update from Native28 to r2, a clean install, [other app combinations](https://github.com/wjdob/lineageos-realmegt2pro/issues/5) and rollback still need device tests. The new app installers and removers passed offline checks only.
+- The direct Native28 to r2 update, a clean install, [other app combinations](https://github.com/wjdob/lineageos-realmegt2pro/issues/5) and rollback still need device tests. The new app installers and removers passed offline checks only.
 - The fingerprint flash was intermittent. Please [report any recurrence](https://github.com/wjdob/lineageos-realmegt2pro/issues/28) with the build number and wake sequence.
 - Outgoing calls after a clean install on [China Unicom](https://github.com/wjdob/lineageos-realmegt2pro/issues/25), dual SIM calling and roaming remain unverified. Incoming and outgoing VoLTE worked on Freedom Mobile on Native28.
 - USB-C audio after reconnecting a powered splitter needs more testing. Peak SuperVOOC power and outdoor L5 reception remain unverified on this build.

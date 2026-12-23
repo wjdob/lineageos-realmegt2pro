@@ -3,6 +3,11 @@ from pathlib import Path, PurePosixPath
 import hashlib
 import json
 import re
+import sys
+
+if sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from release_names import release_names
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,9 +31,12 @@ def main():
     assets = core + apps
     expected = {a['name']: a['sha256'] for a in assets}
     assert len(expected) == len(assets) and all(a['bytes'] > 0 for a in assets)
-    app_list, = [name for name in checksums if name.startswith('SHA256SUMS-')]
-    assert read_checksums(ROOT/app_list) == {a['name']: a['sha256'] for a in apps}
-    for name in ('release.json', app_list):
+    manifests = ['release.json']
+    if apps:
+        app_list, = [name for name in checksums if name.startswith('SHA256SUMS-')]
+        assert read_checksums(ROOT/app_list) == {a['name']: a['sha256'] for a in apps}
+        manifests.append(app_list)
+    for name in manifests:
         expected[name] = hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
     assert checksums == expected
     recovery, = [a for a in core if a['name'].endswith('.img')]
@@ -36,8 +44,18 @@ def main():
         key: recovery[key] for key in ('bytes', 'sha256')
     }
     release = metadata['rom'].lower()
-    assert metadata['tag'].endswith(f"-{release}-{metadata['release_date'].replace('-', '')}")
-    assert all(a['name'].endswith(f'-{release}.zip') for a in apps)
+    assert re.fullmatch(r'[a-z0-9][a-z0-9_-]*', release)
+    if metadata['tag'] == 'lineage-24.0-rmx3301-native29-20261222':
+        assert (release, metadata['release_date']) == ('native29', '2026-12-22')
+        assert all(a['name'].endswith('-native29.zip') for a in apps)
+    else:
+        names = release_names(metadata['lineageos'], metadata['release_date'],
+                              metadata.get('revision', 1), **metadata.get('app_versions', {}))
+        assert names.pop('tag') == metadata['tag']
+        assert {names.pop(k) for k in ('rom', 'support', 'recovery', 'kernel')} == {a['name'] for a in core}
+        assert set(names.values()) == {a['name'] for a in apps}
+    for page in ('README.md', 'releases/README.md'):
+        assert f"/releases/tag/{metadata['tag']})" in (ROOT/page).read_text(encoding='utf-8'), page
     recipe = ROOT/'source'/release/f"tools/build/recipe-{metadata['lineageos']}.json"
     assert hashlib.sha256(recipe.read_bytes()).hexdigest() == metadata['recipe_sha256']
     exported = 0
@@ -56,10 +74,15 @@ def main():
             if f"/releases/download/{metadata['tag']}/" in link:
                 name = link.rsplit('/', 1)[-1]
                 assert name == 'SHA256SUMS' or name in checksums, (document, name)
-            if re.match(r'^(https?://|#|mailto:)', link):
+            if re.match(r'^(https?://|mailto:)', link):
                 continue
-            target = link.split('#')[0]
-            assert (document.parent/target).exists(), (document.relative_to(ROOT), link)
+            path, _, anchor = link.partition('#')
+            target = (document.parent/path).resolve() if path else document
+            assert target.is_relative_to(ROOT) and target.exists(), (document.relative_to(ROOT), link)
+            if anchor and target.suffix == '.md':
+                headings = re.findall(r'^#{1,6} (.+)$', target.read_text(encoding='utf-8'), re.M)
+                slugs = {re.sub(r'[^\w -]', '', line.lower()).replace(' ', '-') for line in headings}
+                assert anchor in slugs, (document.relative_to(ROOT), link)
     forbidden = {'.apk', '.zip', '.img', '.pk8', '.p12', '.jks', '.vhdx'}
     for path in ROOT.rglob('*'):
         if '.git' in path.parts or not path.is_file():

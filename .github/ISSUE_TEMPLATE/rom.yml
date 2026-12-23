@@ -20,7 +20,7 @@ body:
     id: versions
     attributes:
       label: ROM and app versions
-      placeholder: "Native29, Android 17, include any optional packages"
+      placeholder: "Build date or build number, Android version and optional app versions"
     validations:
       required: true
   - type: textarea
