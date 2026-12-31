@@ -37,7 +37,7 @@ The downloads use the firmware name (RMX3301). The test phone shipped as an RMX3
 This port builds on LineageOS, AOSP and [pjgowtham's device work](https://github.com/pjgowtham). See [what changed](CHANGES.md) or [browse the source and build instructions](SOURCES.md).
 
 Use the [issue forms](https://github.com/wjdob/lineageos-realmegt2pro/issues/new/choose) to report a problem.
-Include the ROM/app versions and steps to reproduce it. See [reporting tips](CONTRIBUTING.md).
+For a problem in one third-party app, choose **Third-party app compatibility**. See [how to compare apps](CONTRIBUTING.md#if-one-app-is-affected).
 
 ## Returning to stock
 

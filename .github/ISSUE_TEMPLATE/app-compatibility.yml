@@ -1,0 +1,67 @@
+name: Third-party app compatibility
+description: A problem in an app such as Wire, Messenger or Gmail. Use the separate forms for Realme ports.
+title: "[App] "
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search for the app name first. Add its name and `[24.0]` or `[23.2]` to the title.
+        For a phone freeze, shutdown or data loss, use the [ROM form](https://github.com/wjdob/lineageos-realmegt2pro/issues/new?template=rom.yml) and skip repeat tests.
+  - type: dropdown
+    id: lineage_version
+    attributes:
+      label: LineageOS version
+      options:
+        - "24.0 / Android 17"
+        - "23.2 / Android 16"
+        - "Other (give the version below)"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App name, version and source
+      placeholder: "Wire, version number, Play Store or other source, stable or beta"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: ROM build and setup
+      description: Include the build number, phone model, firmware region, optional packages and system changes. Mention relevant permissions and accessories.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and result
+      description: Give numbered steps, expected and actual results, frequency and any error. Which app or ROM update first showed the problem, if known?
+      placeholder: |
+        1. Start a voice call on the earpiece with Bluetooth off.
+        2. Tap Speaker once and wait 30 seconds.
+        Expected audio to stay on speaker. The button stayed selected but sound returned to the earpiece on two of three calls.
+    validations:
+      required: true
+  - type: dropdown
+    id: comparison
+    attributes:
+      label: Does the same action fail in another app on this phone?
+      description: If convenient, use the same network, accessories and settings. Compare like for like, such as two internet calling apps.
+      options:
+        - "Yes, the same problem occurs"
+        - "No, the other app works"
+        - "The other app behaves differently"
+        - "Untested or no comparable app"
+    validations:
+      required: true
+  - type: textarea
+    id: history
+    attributes:
+      label: Comparison details and last working version
+      description: Name the other app and result if tested. Did the affected app work on stock Realme UI, an earlier ROM build or another phone? Share only what you already know. No reinstall or reset needed.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional evidence
+      description: Link an existing app support ticket or add a short, redacted error excerpt. Omit account details, device identifiers, call records, messages and private media.

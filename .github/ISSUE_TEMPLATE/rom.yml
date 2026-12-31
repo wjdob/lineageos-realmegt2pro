@@ -1,11 +1,13 @@
 name: ROM problem
-description: Report a ROM problem
+description: Boot, recovery, hardware, Google integration, phone freezes or problems across apps.
 title: "[ROM] "
 labels: [bug, needs-triage, "area:rom"]
 body:
   - type: markdown
     attributes:
-      value: Search existing issues first. Report one problem and remove private information from attachments.
+      value: |
+        Search existing issues first. If only one third-party app misbehaves, use [App compatibility](https://github.com/wjdob/lineageos-realmegt2pro/issues/new?template=app-compatibility.yml).
+        Report a phone freeze, shutdown or data loss here even if one app triggered it. Skip repeat tests in those cases.
   - type: dropdown
     id: lineage_version
     attributes:
