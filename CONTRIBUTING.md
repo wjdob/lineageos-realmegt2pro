@@ -51,7 +51,9 @@ Skip this check if the phone has been shutting down or the light change is uncom
 adb shell -T sh -s -- brightness < phone_check.sh
 ```
 
-Keep the screen awake for 20 seconds. Move from shade to room light after 5 seconds and back after 12. Note when you see a jump. Review the numbers before sharing. The driver summary can be partial or unavailable. The readings show software requests. Keep full logs private.
+Keep the screen awake for 20 seconds. Move from shade to room light after 5 seconds and back after 12. Note when you see a jump. Review the numbers before sharing. Keep full logs private.
+
+`logged_backlight` shows which driver settings appeared in recent logs. These entries can predate the test. `unknown` means the script couldn’t tell. The driver summary covers the software requests it could read during the test.
 
 If you already use [phone_check.py](tools/phone_check.py), its `device` and `brightness` checks still work. The shell script adds the driver summary.
 

@@ -159,6 +159,8 @@ ramp_context() {
     printf 'animator_preference=%s brightness_path=%s composer_max=%s\n' "$pref" "$adapter" "$cap"
 }
 
+# The driver logs a request before the assignment. Count only the later
+# setter result or a getter result. Neither guarantees the current state.
 # Keep only complete S6E3HC3 batches produced during this check.
 # Individual entries use UTC time of day. Anchor them to the enclosing
 # kernel timestamp. A final partial batch may never reach the log.
@@ -166,6 +168,11 @@ driver() {
     { timeout 3 logcat -b kernel -d -v epoch -t 8000 && echo log_complete; } |
     awk -v start="$1" -v span="$2" '
     /^log_complete$/ { ok++; next }
+    /^[ ]*[0-9]{10}\.[0-9]{3} +[0-9]+ +[0-9]+ I +(: *)?oplus_backlight_smooth_(set|get)_debug = [01] *$/ {
+        if ($NF=="0") direct++
+        else smooth++
+        next
+    }
     /^[ ]*[0-9]{10}\.[0-9]{3} +[0-9]+ +[0-9]+ I +(: *)?<S6E3HC3> len:[0-9]+ dsi_display_set_backlight / {
         stamp=int($1*1000+0.5)
         if(stamp<start || stamp>start+span+3000) next
@@ -189,7 +196,11 @@ driver() {
         }
     }
     END {
-        if(ok!=1 || $0!="log_complete" || bad || n<2) {print "driver=unknown"; exit}
+        complete=(ok==1 && $0=="log_complete")
+        mode="unknown"
+        if(complete && (direct || smooth)) mode=(direct && smooth ? "both" : direct ? "direct" : "smooth")
+        print "logged_backlight=" mode
+        if(!complete || bad || n<2) {print "driver=unknown"; exit}
         printf "driver=partial records=%d start_ms=%d end_ms=%d\n",n,first,last
         if(rise) printf "rise_ms=%d gap_ms=%d from=%d to=%d\n",rt,rg,r0,r1
         if(fall) printf "fall_ms=%d gap_ms=%d from=%d to=%d\n",ft,fg,f0,f1

@@ -107,6 +107,20 @@ class Shell(unittest.TestCase):
         self.assertIn("rise_ms=1000 gap_ms=100 from=25 to=90", result)
         self.assertIn("fall_ms=2500 gap_ms=100 from=90 to=25", result)
 
+    def test_only_logged_driver_results(self):
+        write = "1798675198.000  7 11 I : oplus_backlight_smooth_set_debug = 0"
+        read = "1798675200.000  7 11 I oplus_backlight_smooth_get_debug = 1"
+        for log, expected in ((write, "direct"), (read, "smooth"), (write + "\n" + read, "both"),
+                              ("1798675198.000  7 11 E : backlight_smooth_enable = 0", "unknown"),
+                              (write + " PRIVATE", "unknown"), (write.replace(" I :", " I app:"), "unknown"),
+                              (read[:-1] + "2", "unknown"), ("", "unknown")):
+            result = self.execute(log=log + "\n" + batch())
+            self.assertIn("logged_backlight=" + expected + "\n", result)
+            self.assertIn("driver=partial records=50", result)
+        failed = self.execute(log=write, change=("&& echo log_complete", "&& false"))
+        self.assertIn("logged_backlight=unknown\ndriver=unknown", failed)
+        self.assertIn("logged_backlight=direct\ndriver=unknown", self.execute(log=write))
+
     def test_invalid_or_inactive(self):
         self.execute(code=2, change=("echo 216AC", "echo PRIVATE"))
         self.execute(code=2, change=("am() { echo 0", "am() { echo 12"))
