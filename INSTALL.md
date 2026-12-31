@@ -1,9 +1,9 @@
 # Install or update LineageOS 24.0
 
-This guide covers the **22 December 2026 Android 17 beta** (Native29 r2). [Find the guide for another build](releases/README.md).
+This guide covers the **30 December 2026 Android 17 beta** (Native30). [Find the guide for another build](releases/README.md).
 
 - [First install](#first-installation) erases apps and internal storage. Read the backup and account steps first.
-- [Update an existing installation](#updates-and-app-data) with the ROM ZIP. The [test phone](RELEASE_NOTES.md#updating) kept its data across two updates.
+- [Update an existing installation](#updates-and-app-data) with the ROM ZIP. The [test phone](RELEASE_NOTES.md#updating) kept its data when updating from Native29 r2.
 - [Add Camera, Photos or Clock](#optional-realme-apps) after Android finishes installing.
 
 The test phone was an RMX3300 converted to RMX3301 TW .1410 firmware, project 21631. The checks below use the firmware identity. Check your firmware and partition layout before flashing.
@@ -31,7 +31,7 @@ credentials. Resolve account access before wiping. Recovery provides no FRP bypa
 
 ## First installation
 
-1. Download the [ROM ZIP](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/lineage-24.0-RMX3301-native29.zip) and [recovery support ZIP](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/recovery-support-RMX3301-native29.zip).
+1. Download the [ROM ZIP](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/lineage-24.0-20261230-UNOFFICIAL-ferrari.zip) and [recovery support ZIP](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/recovery-support-24.0-20261230-ferrari.zip).
    Compare both files with [SHA256SUMS](SHA256SUMS). Extract the support ZIP and compare the seven image hashes with `support_images` in [release.json](release.json). The ZIP already includes `recovery.img`.
 2. Authorize USB debugging in Android, then check the phone and slot.
 
@@ -44,7 +44,7 @@ credentials. Resolve account access before wiping. Recovery provides no FRP bypa
    fastboot getvar is-userspace
    ```
 
-   Expect RMX3301 / 21631. Use normal bootloader fastboot with `is-userspace: no`.
+   The test phone reports RMX3301 / 21631. If you have 216AC, review the [known issues](RELEASE_NOTES.md#known-issues) first. Use normal bootloader fastboot with `is-userspace: no`.
    Connect only the intended phone.
 3. Flash all seven matching support images to the **current slot**. This example
    uses A. If the current slot is B, replace **every `_a` with `_b`**.
@@ -65,7 +65,7 @@ credentials. Resolve account access before wiping. Recovery provides no FRP bypa
    apps and internal storage. Then choose **Apply update > Apply from ADB**.
 
    ```sh
-   adb sideload lineage-24.0-RMX3301-native29.zip
+   adb sideload lineage-24.0-20261230-UNOFFICIAL-ferrari.zip
    ```
 
    Leave system unmounted before a ROM sideload. If recovery reports mapped logical
@@ -82,13 +82,13 @@ The ROM updates 13 OS partitions. It leaves bootloader firmware, radio firmware 
 
 ## Updates and app data
 
-1. Back up your data. Download the [ROM ZIP](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/lineage-24.0-RMX3301-native29.zip) and compare its SHA-256 with [SHA256SUMS](SHA256SUMS).
-2. Open **Settings > System > Updater > Local update** and select `lineage-24.0-RMX3301-native29.zip`. Install the update. Leave data intact.
+1. Back up your data. Download the [ROM ZIP](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/lineage-24.0-20261230-UNOFFICIAL-ferrari.zip) and compare its hash with [SHA256SUMS](SHA256SUMS).
+2. Open **Settings > System > Updater > Local update** and select `lineage-24.0-20261230-UNOFFICIAL-ferrari.zip`. Install the update. Leave data intact.
 3. Wait for the reboot prompt. Finalizing can stay at 0% for several minutes while Android backs up optional apps. Reboot and let Android finish merging the update before using recovery.
 
-The tested phone went from Native28 to the first Native29 build, then to this revision. It kept Google apps, Camera alpha9 and Photos alpha9. If your phone already runs `RMX3301.1797970603.a806750bc112`, you have this release.
+The test phone went directly from Native29 r2 to Native30 and kept its apps, media, Google session and Camera and Photos alpha9. If your build number is `RMX3301.1798657998.4ec03b59e3fe`, you already have Native30.
 
-Direct updates from Native28, Native25 or Android 16 still need testing, as do updates with alpha6 installed. See [issue #5](https://github.com/wjdob/lineageos-realmegt2pro/issues/5).
+Other starting versions and app combinations still need [testing](https://github.com/wjdob/lineageos-realmegt2pro/issues/5). If the update fails, save the error before restarting. Check that the old build and both apps still work.
 
 Keep a matching OS and data backup for rollback. A downgrade can require a wipe. Adding Google apps to a Google-free setup requires a clean install.
 
@@ -96,23 +96,23 @@ Keep a matching OS and data backup for rollback. A downgrade can require a wipe.
 
 [Match Camera and Photos to your installed ROM](releases/README.md#camera-and-photos) · [Clock](#clock)
 
-Use the ZIPs ending in `-native29.zip` with Native29 and its matching recovery. They include the [recovery identity fix](https://github.com/wjdob/lineageos-realmegt2pro/issues/26) from alpha9 R2. The earlier ZIPs check for Native28. Keep any alpha9 app you already have. The new installer ZIPs passed offline checks. A fresh install on a phone still needs testing.
+Use the 30 December ZIPs with Native30 and its recovery. The [paired upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-camera-photos-24.0-alpha9-to-alpha10-20261230.zip) is for phones with **both** alpha9 apps. The single-app ZIPs are for fresh installs and phones with one matching app.
 
 If recovery reports an identity error, restart into standard recovery and leave the boot properties unchanged. For a fresh install, try the [read-only check](#app-checks-and-removal) for your app first. Continue only if it passes.
 
-| Already on Native29 | Download |
+| Installed on Native30 | What to sideload |
 | --- | --- |
-| Neither Realme app | [Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-camera-24.0-alpha9-api37-install-native29.zip), [Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-photos-24.0-alpha9-api37-install-native29.zip) or both, one ZIP at a time |
-| Only Camera alpha6 | [Camera upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-camera-24.0-alpha9-api37-install-native29.zip) |
-| Only Photos alpha6 | [Photos upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-photos-24.0-alpha9-api37-install-native29.zip) |
-| Both alpha6 apps | [Camera + Photos upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-camera-photos-24.0-alpha6-to-alpha9-api37-native29.zip) only |
-| One alpha9 app | Add the other app with its standalone ZIP if wanted |
-| Both alpha9 apps | Up to date |
+| Neither app | [Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-camera-24.0-alpha10-20261230-install.zip) or [Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-photos-24.0-alpha10-20261230-install.zip), or both separately |
+| Only Camera alpha9 | [Camera alpha10](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-camera-24.0-alpha10-20261230-install.zip) |
+| Only Photos alpha9 | [Photos alpha10](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-photos-24.0-alpha10-20261230-install.zip) |
+| Both alpha9 apps | [Paired alpha9 to alpha10 upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-camera-photos-24.0-alpha9-to-alpha10-20261230.zip) once |
+| One alpha10 app | Keep it. Use the other app’s install ZIP if you want both. |
+| Both alpha10 apps | No action needed |
 
-Camera and Photos share files. Upgrade an existing alpha6 app before adding a second app. For any other version or an unknown combination, stop and [ask for help](https://github.com/wjdob/lineageos-realmegt2pro/issues/new/choose).
+Camera and Photos share files. If you have just one alpha9 app, upgrade it before adding the other. For alpha6, mixed or unknown versions, [ask for help](https://github.com/wjdob/lineageos-realmegt2pro/issues/new/choose) before installing.
 
-1. [Back up first](#backups-and-bootloader). Let Android finish any OTA merge. Compare each ZIP’s SHA-256 with [SHA256SUMS-alpha9-native29](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/SHA256SUMS-alpha9-native29).
-2. Reboot to Native29 recovery. Leave system unmounted and keep your data. Choose **Apply update > Apply from ADB**.
+1. [Back up first](#backups-and-bootloader). Let Android finish merging the ROM update. Check your ZIP against [the app checksums](SHA256SUMS-alpha10-20261230).
+2. Reboot to Native30 recovery. Leave system unmounted and keep your data. Choose **Apply update > Apply from ADB**.
 3. Run `adb sideload filename.zip` with your chosen ZIP. Wait for recovery to report success. If asked about additional packages, choose **No**. For a second ZIP, select **Apply from ADB** again and repeat this step.
 4. Choose **Reboot system now**. Open the app you installed. In Camera, select **Night** and switch to the front camera to check the preview.
 
@@ -120,12 +120,12 @@ If verification or installation fails, stop and save the recovery log. Leave rec
 
 ### App checks and removal
 
-Use the same sideload steps. A check verifies the requirements for a fresh install or checks an existing alpha9 installation. Each remover targets one alpha9 app and keeps files the other app needs. Back up app data before removal.
+Use the same sideload steps. A check verifies the requirements for a fresh install or checks an existing alpha10 installation. Each remover targets one alpha10 app and keeps files the other app needs. Back up app data before removal.
 
 | App | Read-only check | Remove |
 | --- | --- | --- |
-| Camera | [Check Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-camera-24.0-alpha9-api37-check-native29.zip) | [Remove Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-camera-24.0-alpha9-api37-remove-native29.zip) |
-| Photos | [Check Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-photos-24.0-alpha9-api37-check-native29.zip) | [Remove Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/realme-photos-24.0-alpha9-api37-remove-native29.zip) |
+| Camera | [Check Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-camera-24.0-alpha10-20261230-check.zip) | [Remove Camera](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-camera-24.0-alpha10-20261230-remove.zip) |
+| Photos | [Check Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-photos-24.0-alpha10-20261230-check.zip) | [Remove Photos](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-photos-24.0-alpha10-20261230-remove.zip) |
 
 ### Clock
 

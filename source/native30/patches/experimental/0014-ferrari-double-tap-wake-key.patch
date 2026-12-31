@@ -1,0 +1,23 @@
+--- a/drivers/input/touchscreen/oplus_touchscreen_v2/touchpanel_common_driver.c
++++ b/drivers/input/touchscreen/oplus_touchscreen_v2/touchpanel_common_driver.c
+@@ -637,4 +637,5 @@
+ {
+ 	struct gesture_info gesture_info_temp;
++	unsigned int gesture_key;
+ 	int retval = 0;
+ 	int index = 0;
+@@ -711,7 +712,12 @@
+ 		}
+ 
+-		input_report_key(ts->input_dev, KEY_GESTURE_START + gesture_info_temp.gesture_type, 1);
++		/* Double tap has a dedicated advertised key. The gesture range
++		 * starts at UP_VEE, so input core drops the synthetic code 247.
++		 */
++		gesture_key = gesture_info_temp.gesture_type == DOU_TAP ?
++			KEY_WAKEUP : KEY_GESTURE_START + gesture_info_temp.gesture_type;
++		input_report_key(ts->input_dev, gesture_key, 1);
+ 		input_sync(ts->input_dev);
+-		input_report_key(ts->input_dev, KEY_GESTURE_START + gesture_info_temp.gesture_type, 0);
++		input_report_key(ts->input_dev, gesture_key, 0);
+ 		input_sync(ts->input_dev);
+ 

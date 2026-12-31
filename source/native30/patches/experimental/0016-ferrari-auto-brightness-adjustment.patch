@@ -1,0 +1,11 @@
+--- a/overlay/OPlusFrameworksResTarget/res/values/config.xml
++++ b/overlay/OPlusFrameworksResTarget/res/values/config.xml
+@@ -248,8 +248,4 @@
+     <item type="dimen" name="config_screenBrightnessSettingMinimumFloat">0.00097680097</item>
+ 
+-    <!-- The maximum range of gamma adjustment possible using the screen
+-         auto-brightness adjustment setting. -->
+-    <fraction name="config_autoBrightnessAdjustmentMaxGamma">100%</fraction>
+-
+     <!-- Stability requirements in milliseconds for accepting a new brightness level.  This is used
+          for debouncing the light sensor.  Different constants are used to debounce the light sensor

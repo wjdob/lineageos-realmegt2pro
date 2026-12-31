@@ -1,0 +1,48 @@
+--- a/init/init_oplus.cpp
++++ b/init/init_oplus.cpp
+@@ -5,6 +5,8 @@
+ 
+ #include <android-base/logging.h>
+ #include <android-base/properties.h>
++#include <errno.h>
++#include <unistd.h>
+ 
+ #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
+ #include <sys/_system_properties.h>
+@@ -34,18 +36,26 @@
+  */
+ void vendor_load_properties() {
+     auto device = GetProperty("ro.product.product.device", "");
+-    auto prjname = std::stoi(GetProperty("ro.boot.prjname", "0"));
++    const auto project = GetProperty("ro.boot.prjname", "0");
++    auto prjname = std::stoi(project);
+     auto rf_version = std::stoi(GetProperty("ro.boot.rf_version", "0"));
+ 
+-    // Ferrari's custom-image boot can omit vbmeta.device_state. Goodix then
+-    // defaults to "locked" and cannot load this unlocked device's calibration.
+-    // ORANGE is the bootloader's explicit UNLOCKED report; expose the same
+-    // state before HAL startup. Preserve any supplied state and never infer
+-    // unlocking from missing data.
+-    if (prjname == 21631 &&
+-        GetProperty("ro.boot.vbmeta.device_state", "").empty() &&
+-        GetProperty("ro.boot.verifiedbootstate", "") == "orange") {
+-        OverrideProperty("ro.boot.vbmeta.device_state", "unlocked");
++    // Compare the boot project as text. Decimal parsing loses the AC suffix.
++    // Only fill a missing state on the matching 216AC product. Keep 21631's
++    // existing handling of an empty property. Never override a lock report.
++    const char* state = "ro.boot.vbmeta.device_state";
++    const char* locked = "ro.boot.flash.locked";
++    const bool known_ac = project == "216AC" && device == "RED8ACL1" &&
++            GetProperty("ro.product.product.model", "") == "RMX3301";
++    // Android and recovery both load this library and the same product keys.
++    // Use init's recovery discriminator and require a definite absence.
++    const bool normal_ac = known_ac && GetProperty("ro.bootmode", "") != "recovery" &&
++            access("/system/bin/recovery", F_OK) == -1 && errno == ENOENT;
++    if (((project == "21631" && GetProperty(state, "").empty()) ||
++         (normal_ac && !__system_property_find(state))) &&
++        GetProperty("ro.boot.verifiedbootstate", "") == "orange" &&
++        (!__system_property_find(locked) || GetProperty(locked, "") == "0")) {
++        OverrideProperty(state, "unlocked");
+     }
+ 
+     switch (prjname) {

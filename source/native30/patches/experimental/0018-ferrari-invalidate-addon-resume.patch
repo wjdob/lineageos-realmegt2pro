@@ -1,0 +1,77 @@
+--- a/payload_consumer/postinstall_runner_action.h
++++ b/payload_consumer/postinstall_runner_action.h
+@@ -17,6 +17,9 @@
+ #ifndef UPDATE_ENGINE_PAYLOAD_CONSUMER_POSTINSTALL_RUNNER_ACTION_H_
+ #define UPDATE_ENGINE_PAYLOAD_CONSUMER_POSTINSTALL_RUNNER_ACTION_H_
+ 
++#ifndef __ANDROID_RECOVERY__
++#include <functional>
++#endif
+ #include <memory>
+ #include <string>
+ #include <utility>
+@@ -59,6 +62,12 @@
+   };
+ 
+   void set_delegate(DelegateInterface* delegate) { delegate_ = delegate; }
++
++#ifndef __ANDROID_RECOVERY__
++  void set_before_addon_write(std::function<bool()> callback) {
++    before_addon_write_ = std::move(callback);
++  }
++#endif
+ 
+   // Debugging/logging
+   static std::string StaticType() { return "PostinstallRunnerAction"; }
+@@ -123,6 +130,11 @@
+   // the |current_partition_|.
+   double accumulated_weight_{0};
+ 
++#ifndef __ANDROID_RECOVERY__
++  // Only the ordinary applyPayload action supplies this callback.
++  std::function<bool()> before_addon_write_;
++#endif
++
+   // The delegate used to notify of progress updates, if any.
+   DelegateInterface* delegate_{nullptr};
+ 
+--- a/payload_consumer/postinstall_runner_action.cc
++++ b/payload_consumer/postinstall_runner_action.cc
+@@ -211,8 +211,17 @@
+     LOG(INFO) << source_path << " has been mounted R/W " << mount_count << " times.";
+     if (mount_count > 0) {
+       brillo::Blob target;
+-      if (!read_ext(mountable_device, &target) ||
+-          !utils::SetBlockDeviceReadOnly(mountable_device, false)) {
++      if (!read_ext(mountable_device, &target)) {
++        LOG(ERROR) << "Unreadable or incompatible addon.d target";
++        return false;
++      }
++      // A writable mount can change a partition that already passed
++      // payload verification. A later retry must rebuild that target.
++      if (before_addon_write_ && !before_addon_write_()) {
++        LOG(ERROR) << "Cannot invalidate the OTA checkpoint before addon.d";
++        return false;
++      }
++      if (!utils::SetBlockDeviceReadOnly(mountable_device, false)) {
+         LOG(ERROR) << "Cannot prepare addon.d target";
+         return false;
+       }
+--- a/aosp/update_attempter_android.cc
++++ b/aosp/update_attempter_android.cc
+@@ -1017,6 +1017,15 @@
+       std::make_unique<PostinstallRunnerAction>(boot_control_, hardware_);
+   filesystem_verifier_action->set_delegate(this);
+   postinstall_runner_action->set_delegate(this);
++#ifndef __ANDROID_RECOVERY__
++  postinstall_runner_action->set_before_addon_write([prefs = prefs_]() {
++    // An interrupted addon.d write can leave a partly restored target.
++    // Both the operation index and prepared partition ID must be stale
++    // before allowing it. Keep the remaining postinstall state intact.
++    return DeltaPerformer::ResetUpdateProgress(prefs, true /* quick */) &&
++           prefs->SetString(kPrefsDynamicPartitionMetadataUpdated, "");
++  });
++#endif
+ 
+   // Bond them together. We have to use the leaf-types when calling
+   // BondActions().

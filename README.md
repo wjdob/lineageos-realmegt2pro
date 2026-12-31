@@ -1,12 +1,12 @@
 # LineageOS 24.0 for Realme GT2 Pro
 
-**Android 17 · Beta · 22 December 2026**
+**Android 17 · Beta · 30 December 2026**
 
-[Download the ROM and recovery](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-rmx3301-native29-20261222) · [Install or update](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz)
+[Download the ROM and recovery](https://github.com/wjdob/lineageos-realmegt2pro/releases/tag/lineage-24.0-20261230-ferrari) · [Install or update](INSTALL.md) · [Release notes](RELEASE_NOTES.md) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/kernel-source-24.0-20261230-ferrari.tar.gz)
 
 This unofficial LineageOS port brings Android 17 to the Realme GT2 Pro (`ferrari`). You can use the built-in apps or add [Realme Camera, Photos and Clock](INSTALL.md#optional-realme-apps). Google apps are optional too.
 
-This build fixes the brief white flash during fingerprint unlock, the white square in retouched selfies and a backup error during updates. [All changes](CHANGES.md#native29-since-native28)
+Double tap to wake works again on the test phone. Camera and Photos alpha10 fix off-centre selfies in Full and 16:9 and let you open Watermark settings. [All changes](CHANGES.md#native30-since-native29)
 
 [Android 16 and earlier Android 17 releases](releases/README.md) · [Match apps to your ROM](releases/README.md#camera-and-photos)
 
@@ -15,8 +15,8 @@ This build fixes the brief white flash during fingerprint unlock, the white squa
 | Starting point | What to do |
 | --- | --- |
 | First install | [Back up your phone](INSTALL.md#backups-and-bootloader), check [FRP](INSTALL.md#frp-and-accounts) and follow the [installation steps](INSTALL.md#first-installation). **Formatting data erases internal storage.** |
-| Updating from Native28 | Back up first. Select the ROM ZIP in [Local update](INSTALL.md#updates-and-app-data). The [test phone](RELEASE_NOTES.md#updating) updated through an intermediate build. |
-| Already on Native29 r2 | You're up to date if the build number is `RMX3301.1797970603.a806750bc112`. Keep any installed alpha9 apps. |
+| Updating from Native29 | Back up first, then use [Local update](INSTALL.md#updates-and-app-data). Once the update finishes, follow the [alpha10 guide](INSTALL.md#optional-realme-apps). |
+| Already on Native30 | Check for build `RMX3301.1798657998.4ec03b59e3fe`. If you already have alpha10, keep it. |
 
 **Keep the bootloader unlocked.** Relocking with custom or mismatched images can brick the phone. Read the [security notes](RELEASE_NOTES.md#security) before installing.
 
@@ -24,13 +24,13 @@ This build fixes the brief white flash during fingerprint unlock, the white squa
 
 | Item | Version |
 | --- | --- |
-| Release | Native29 r2, API 37 |
+| Release | Native30, API 37 |
 | Kernel | Linux 5.10.246 |
 | Android / vendor security patch | 2026-10-01 / 2025-05-01 |
 | Development handset | RMX3300, Chinese-market model |
 | Firmware baseline | RMX3301, project 21631, TW `RMX3301_15.0.0.1410(EX01)` |
 
-The downloads use the firmware name (RMX3301). The test phone shipped as an RMX3300 and was later converted to Taiwanese firmware. Other regions may work. Check your firmware and partition layout before flashing.
+The test phone shipped as an RMX3300 and later ran Taiwanese RMX3301 firmware. Other regions may work. [Reports from project 216AC](RELEASE_NOTES.md#known-issues) include fingerprint enrolment failures and a freeze on wake.
 
 ## Sources and support
 

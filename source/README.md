@@ -2,9 +2,7 @@
 
 ## Android 17
 
-Start with the [Native29 build instructions](native29/README.md). They combine the
-[Native25 source kit](lineage-24.0/README.md), [Native28 changes](native28/README.md)
-and [Native29 patches](native29/patches/experimental) in that order.
+Start with the [Native30 build instructions](native30/README.md). They cover the Native25 base and the changes in Native28, Native29 and Native30.
 See [Sources and credits](../SOURCES.md) for the kernel archive and upstream revisions.
 
 ## Android 16

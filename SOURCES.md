@@ -1,8 +1,14 @@
 # Sources and credits
 
+## Native30
+
+[Build instructions](source/native30/README.md) · [Five ROM patches](source/native30/patches/experimental) · [Alpha10 sources](source/native30/README.md#camera-and-photos-alpha10) · [Release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-20261230-ferrari)
+
+Native30 keeps Native29’s pinned upstream revisions. This port adds the double-tap wake fix to pjgowtham’s kernel, adjusts the 216AC boot state report, restores Android’s brightness adjustment range and checks app backups during updates.
+
 ## Native29
 
-The four [component repositories](#native25-source-repositories) provide the base device trees, manifest and app tools. For the December build, follow the [Native29 instructions](source/native29/README.md#verify-the-source) to include both sets of changes since Native25.
+The [component repositories](#native25-source-repositories) provide the base device trees, manifest and app tools. The [Native29 instructions](source/native29/README.md#verify-the-source) cover the changes through Native29.
 
 [Source changes and build checks](source/native29/README.md) · [Release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-rmx3301-native29-20261222) · [Kernel source](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz) · [Checksums](SHA256SUMS)
 
@@ -44,7 +50,7 @@ remain available for inspecting the release.
 
 ## Kernel
 
-Native29 and Native28 use **Linux 5.10.246-gki-g914935583f0c-dirty**, based on pjgowtham's SM8450 work.
+Native30, Native29 and Native28 use **Linux 5.10.246-gki-g914935583f0c-dirty**, based on pjgowtham's SM8450 work.
 
 | Tree | Revision |
 | --- | --- |
@@ -52,9 +58,9 @@ Native29 and Native28 use **Linux 5.10.246-gki-g914935583f0c-dirty**, based on p
 | [Device trees](https://github.com/pjgowtham/android_kernel_oneplus_sm8450-devicetrees/tree/d8f3eb3fe8f98facd9669aa97d1247f6580e1e58) | `d8f3eb3fe8f98facd9669aa97d1247f6580e1e58` |
 | [Modules](https://github.com/pjgowtham/android_kernel_oneplus_sm8450-modules/tree/ca1104519fcb7e769129e75458a9da4833bcc751) | `ca1104519fcb7e769129e75458a9da4833bcc751` |
 
-Download the [complete kernel source archive](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-rmx3301-native29-20261222/kernel-source-RMX3301-native29.tar.gz).
+Download the [complete Native30 kernel source archive](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/kernel-source-24.0-20261230-ferrari.tar.gz).
 It includes all three trees, license texts, the applied trusted-app memory change,
-the three USB-C changes and the build configuration. See `release/kernel_configs.txt`,
+the USB-C and double-tap changes, and the build configuration. See `release/kernel_configs.txt`,
 `release/kernel_version.txt` and `release/kernel-pins.json` inside the archive.
 The `-dirty` suffix reflects local changes on top of the kernel revision above.
 

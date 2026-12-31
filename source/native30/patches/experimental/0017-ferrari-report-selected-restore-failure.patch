@@ -1,0 +1,170 @@
+--- a/prebuilt/common/bin/backuptool_ab.sh
++++ b/prebuilt/common/bin/backuptool_ab.sh
+@@ -11,11 +11,6 @@
+ 
+ # Partitions to mount for backup/restore in V3
+ export all_V3_partitions="vendor product system_ext"
+-
+-# Scripts in /system/addon.d expect to find backuptool.functions in /tmp
+-mkdir -p /postinstall/tmp/
+-mountpoint /postinstall/tmp >/dev/null 2>&1 || mount -t tmpfs tmpfs /postinstall/tmp
+-cp -f /postinstall/system/bin/backuptool_ab.functions /postinstall/tmp/backuptool.functions
+ 
+ get_script_version() {
+   version=$(grep "^# ADDOND_VERSION=" $1 | cut -d= -f2)
+@@ -63,8 +58,63 @@
+ return 0
+ }
+ 
++# Only existing Camera and Photos hooks with this version of the
++# retention contract require success. Other add-ons keep their policy.
++selected_hooks=
++select_hooks() {
++  template=c335554000fb3a1b70381cc24f620bbd7423b07a2b2aff7c190e93bf566c40c6
++  for hook in 80-realme-camera.sh 81-realme-photos.sh; do
++    original="/system/addon.d/$hook"
++    name=${hook#*-realme-}
++    receipt="/product/etc/realme-oem-addons/${name%.sh}.json"
++    if [ -f "$original" ] && [ ! -L "$original" ] &&
++        grep -qx '# ADDOND_VERSION=3' "$original" &&
++        grep -qx "# OEM_RETENTION_TEMPLATE_SHA=$template" "$original"; then
++      selected_hooks="$selected_hooks $hook"
++    elif [ -f "$receipt" ] && [ ! -L "$receipt" ] &&
++        grep -Fqx '    "kind": "lineage-v3-reviewed-context-api37-v1",' "$receipt" &&
++        grep -Fqx "    \"template_sha256\": \"$template\"" "$receipt"; then
++      echo "addon.d: selected hook missing or incompatible: $hook" >&2
++      return 1
++    fi
++  done
++  return 0
++}
++
++check_required_hooks() {
++  for hook in $selected_hooks; do
++    copy="$1/$hook"
++    if [ ! -f "$copy" ] || [ -L "$copy" ] || ! cmp -s "/system/addon.d/$hook" "$copy"; then
++      echo "addon.d: selected hook missing or changed: $hook" >&2
++      return 1
++    fi
++  done
++  return 0
++}
++
++retention_failed() {
++  cleanup
++  exit 72
++}
++
++# Keep the normal skip for a known different LineageOS major version.
++# Refuse to skip selected apps if the source version is unknown.
++skip_incompatible() {
++  if [ -n "$selected_hooks" ]; then
++    major=$(sed -n 's/^ro\.lineage\.version=\([1-9][0-9]*\)\..*/\1/p' /product/etc/build.prop /system/build.prop 2>/dev/null)
++    case "$major" in
++      ""|*[!0-9]*|"$V")
++        echo "addon.d: unable to verify source LineageOS version" >&2
++        retention_failed ;;
++    esac
++  fi
++  cleanup
++}
++
+ # Execute /system/addon.d/*.sh scripts with each $@ parameter
+ run_stages() {
++check_required_hooks /postinstall/tmp/addon.d || return 1
++completed=
+ if [ -d /postinstall/tmp/addon.d/ ]; then
+   for script in $(find /postinstall/tmp/addon.d/ -name '*.sh' |sort -n); do
+     # we have no /sbin/sh in android, only recovery
+@@ -86,9 +136,25 @@
+       else
+         ADDOND_VERSION=2 $script $stage
+       fi
++      rc=$?
++      if [ "$rc" -ne 0 ]; then
++        case " $selected_hooks " in
++          *" ${script##*/} "*)
++            echo "addon.d: ${script##*/} failed during $stage ($rc)" >&2
++            return 1 ;;
++        esac
++      fi
+     done
+-  done
+-fi
++    completed="$completed $script"
++  done
++fi
++for hook in $selected_hooks; do
++  case " $completed " in
++    *" /postinstall/tmp/addon.d/$hook "*) ;;
++    *) echo "addon.d: selected hook did not run: $hook" >&2; return 1 ;;
++  esac
++done
++return 0
+ }
+ 
+ #####################
+@@ -171,25 +237,46 @@
+   rm -rf /postinstall/tmp
+ }
+ 
++# Identify required apps before copying any scripts into the target.
++select_hooks || exit 72
++if [ -n "$selected_hooks" ] && [ -L /postinstall/tmp ]; then
++  echo "addon.d: unexpected workspace link" >&2
++  exit 72
++fi
++mkdir -p /postinstall/tmp/
++mountpoint /postinstall/tmp >/dev/null 2>&1 || mount -t tmpfs tmpfs /postinstall/tmp
++if [ -n "$selected_hooks" ] &&
++    ! grep -q ' /postinstall/tmp tmpfs ' /proc/mounts; then
++  echo "addon.d: missing backup tmpfs" >&2
++  exit 72
++fi
++cp -f /postinstall/system/bin/backuptool_ab.functions /postinstall/tmp/backuptool.functions
++if [ -n "$selected_hooks" ] &&
++    ! cmp -s /postinstall/system/bin/backuptool_ab.functions /postinstall/tmp/backuptool.functions; then
++  echo "addon.d: missing or changed backup helper" >&2
++  retention_failed
++fi
++
+ case "$1" in
+   backup)
+     if check_prereq; then
+       mkdir -p $C
+       preserve_addon_d
+-      run_stages pre-backup backup post-backup
++      run_stages pre-backup backup post-backup || retention_failed
+       umount_extra $all_V3_partitions
+     else
+-      cleanup
++      skip_incompatible
+     fi
+   ;;
+   restore)
+     if check_prereq; then
+-      run_stages pre-restore restore post-restore
++      run_stages pre-restore restore post-restore || retention_failed
+       restore_addon_d
++      check_required_hooks /postinstall/system/addon.d || retention_failed
+       cleanup
+       sync
+     else
+-      cleanup
++      skip_incompatible
+     fi
+   ;;
+   *)
+--- a/prebuilt/common/bin/backuptool_postinstall.sh
++++ b/prebuilt/common/bin/backuptool_postinstall.sh
+@@ -3,8 +3,8 @@
+ # LineageOS A/B OTA Postinstall Script
+ #
+ 
+-/postinstall/system/bin/backuptool_ab.sh backup
+-/postinstall/system/bin/backuptool_ab.sh restore
++/postinstall/system/bin/backuptool_ab.sh backup || exit $?
++/postinstall/system/bin/backuptool_ab.sh restore || exit $?
+ 
+ sync
+ 

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "base": [
+    "source/lineage-24.0",
+    "source/native28",
+    "source/native29"
+  ],
+  "base_public_commit": "93185fab8c20915fe859a5f6adc27f5e8b8d42f5",
+  "rom_source_commit": "71657156ef24a0687ff7870469143dcaf1ff5e4c",
+  "files": [
+    {
+      "path": "patches/experimental/0014-ferrari-double-tap-wake-key.patch",
+      "source_commit": "71657156ef24a0687ff7870469143dcaf1ff5e4c",
+      "sha256": "2259ac273fa6d14d6accd5d3988be4d48a62079ad56a8f2e6caad0b8c06574b9"
+    },
+    {
+      "path": "patches/experimental/0015-ferrari-216ac-boot-report.patch",
+      "source_commit": "71657156ef24a0687ff7870469143dcaf1ff5e4c",
+      "sha256": "cbeb3bb583720aa09dd708a41c2ed57d9f76eba26bc9c5fbc9a164fe52c1b8a6"
+    },
+    {
+      "path": "patches/experimental/0016-ferrari-auto-brightness-adjustment.patch",
+      "source_commit": "71657156ef24a0687ff7870469143dcaf1ff5e4c",
+      "sha256": "4b7dbfad7252e8edea9690e7409cfa983e0cdb405bd6b84316bcabc2fb225212"
+    },
+    {
+      "path": "patches/experimental/0017-ferrari-report-selected-restore-failure.patch",
+      "source_commit": "71657156ef24a0687ff7870469143dcaf1ff5e4c",
+      "sha256": "c1c62673184526fbb10676c19861b8b6fd0af3e858478dba0090a5aed6e410c3"
+    },
+    {
+      "path": "patches/experimental/0018-ferrari-invalidate-addon-resume.patch",
+      "source_commit": "71657156ef24a0687ff7870469143dcaf1ff5e4c",
+      "sha256": "727c24f61eb7a7e64a6f51149dcb811df1c4e0ac58ce6c943da55d107a58b6d6"
+    },
+    {
+      "path": "tools/build/recipe-24.0.json",
+      "source_commit": "71657156ef24a0687ff7870469143dcaf1ff5e4c",
+      "sha256": "b65a87aab658d48491234c795afc4ed18de85c23e8b5aefa8c77c42c287e3359"
+    },
+    {
+      "path": "tools/front_framing/FramingDex.java",
+      "source_commit": "bd5f5fdaf248a7ab0b75413034e37617dd340bef",
+      "sha256": "faa301f2fc34737d61a765b5a9adf97a0f35c9383d0ace948cd86797b61709fb"
+    },
+    {
+      "path": "tools/front_framing/FrontFraming.java",
+      "source_commit": "bd5f5fdaf248a7ab0b75413034e37617dd340bef",
+      "sha256": "1f8113bae6c8ce838846cbc912f9d23fa3d52256e9eaf4193a4e120eb49cf699"
+    },
+    {
+      "path": "tools/front_framing/build.py",
+      "source_commit": "bd5f5fdaf248a7ab0b75413034e37617dd340bef",
+      "sha256": "a7b42297f9a8db035a0ba603d57f16d2dc0442d1c10d9f2fd436c227448b9114"
+    },
+    {
+      "path": "tools/front_framing/check.py",
+      "source_commit": "bd5f5fdaf248a7ab0b75413034e37617dd340bef",
+      "sha256": "55b897157fc9b7e0dd92e9d0a3f28737a3e692b2588ab4a8f53a3f4c563f043d"
+    },
+    {
+      "path": "tools/photos_watermark.py",
+      "source_commit": "bd5f5fdaf248a7ab0b75413034e37617dd340bef",
+      "sha256": "b0ff947b17974e7b50baab5ba1691e6b7019501e3dfdc209d0ddf42aa3958b25"
+    },
+    {
+      "path": "tools/prepare_stability_apps37.py",
+      "source_commit": "bd5f5fdaf248a7ab0b75413034e37617dd340bef",
+      "sha256": "abac0c32f5cc35bfb784715d6ec6a01f05aae5b9f0de99ac61c47642fa0c4436"
+    }
+  ]
+}

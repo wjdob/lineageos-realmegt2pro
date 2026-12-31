@@ -3,6 +3,16 @@
 LineageOS/AOSP and pjgowtham's Realme GT2 Pro, SM8450, Oplus and kernel work provide
 the foundation. Original authors retain credit. [Sources](SOURCES.md) lists exact versions.
 
+## Native30 since Native29
+
+- **Double tap to wake** · The touch driver now sends Android’s wake key for a double tap. Other gestures keep their existing keys. [#33](https://github.com/wjdob/lineageos-realmegt2pro/issues/33)
+- **Adaptive brightness** · Native30 uses Android’s default adjustment range. The 1.5-second light sensor delay stays the same. The reported jumps on 216AC still need testing. [#34](https://github.com/wjdob/lineageos-realmegt2pro/issues/34)
+- **Fingerprint enrolment** · On matching RMX3301 phones, Android now recognises the full `216AC` project name. If the bootloader omits the lock state, Android can use the orange verified boot state to identify an unlocked device. An explicit lock report takes priority. Calibration is unchanged. [#29](https://github.com/wjdob/lineageos-realmegt2pro/issues/29)
+- **Local updates** · The updater now reports a failed Camera or Photos restore and starts over on retry after an interrupted app restore. The updater on the running ROM controls retries. [#5](https://github.com/wjdob/lineageos-realmegt2pro/issues/5)
+- **Camera and Photos alpha10** · Front Photo uses sizes advertised by the camera for Full and 16:9. Photos lets Camera use its built-in Watermark settings. General works. Custom frames can still be missing from the saved image. [#32](https://github.com/wjdob/lineageos-realmegt2pro/issues/32) · [#35](https://github.com/wjdob/lineageos-realmegt2pro/issues/35)
+
+[Native30 source and credits](source/native30/README.md) · [Test results](RELEASE_NOTES.md)
+
 ## Native29 since Native28
 
 - **Fingerprint unlock** · Two changes to LineageOS SystemUI address [the white flash](https://github.com/wjdob/lineageos-realmegt2pro/issues/28). A fingerprint wake can finish while the pickup pulse ends. SystemUI also clears the sensor overlay before drawing it. Quick pickup remains available.
@@ -11,7 +21,7 @@ the foundation. Original authors retain credit. [Sources](SOURCES.md) lists exac
 - **GNSS** · Recovery includes an optional L5 tool based on [Rapper_skull's work](https://github.com/rapperskull/realme_gps_l5_enabler) and [libnvbk](https://github.com/rapperskull/libnvbk). This port adds backup checks for both slots. Installing the ROM leaves GNSS settings unchanged. [Testing status](https://github.com/wjdob/lineageos-realmegt2pro/issues/17)
 - **Camera and Photos** · The alpha9 ZIPs check the Native29 system and recovery versions. The app files and the R2 recovery identity checks are unchanged.
 
-[Native29 patches and source](source/native29/README.md) · [Test results](RELEASE_NOTES.md)
+[Native29 patches and source](source/native29/README.md) · [Native29 results](https://github.com/wjdob/lineageos-realmegt2pro/blob/lineage-24.0-rmx3301-native29-20261222/RELEASE_NOTES.md)
 
 ## Native28 since Native25
 
