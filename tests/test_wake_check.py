@@ -57,6 +57,7 @@ class WakeCheck(unittest.TestCase):
 
     def test_partial_samples_skip_ambiguous_values(self):
         row = check.parse(SAMPLE + b"display=OFF\n")
+        self.assertNotIn("display=OFF", check.summary({"complete": "yes", "display": "OFF"}))
         row["last"] = "2"
         self.assertNotIn("display=OFF", check.summary(row))
         self.assertIn("unavailable", self.compare(started_ms="0"))
@@ -97,8 +98,14 @@ dumpsys() {
       power) printf 'Power Manager State:\n  mWakefulness=Awake\n  mIsPowered=false\n  mBatteryLevel=57\n  mLastSleepReason=timeout\nSettings and Configuration:\n  mIsPowered=true\n  mBatteryLevel=26\nPRIVATE\n' ;;
       input) printf '  DispatchEnabled: true\n  DispatchFrozen: true PRIVATE\n' ;;
       display)
-        printf 'Display Power Controller:\n  mDisplayId=1\n  mScreenState=ON\n  mScreenUpdatePending=false\n'
-        printf 'Display Power Controller:\n  mDisplayId=0\n  mScreenState=OFF\n  mScreenReady=true\n  mScreenUpdatePending=true\n'
+        printf 'Display Devices: size=1\n  DisplayDeviceInfo{"PRIVATE", type INTERNAL, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY}\n'
+        printf '    mState=OFF\n    mCommittedState=OFF\n    mBrightnessState=-1.0\nLogicalDisplayMapper:\n'
+        printf '    mState=ON\nDisplay Power Controller:\n  mDisplayId=1\nDisplay Power Controller Locked State:\n'
+        printf 'Display Power Controller Thread State:\nDisplay Power State:\n  mScreenState=ON\n  mScreenReady=true\n'
+        printf 'Display Power Controller:\n  mDisplayId=0\nDisplay Power Controller Locked State:\n'
+        printf 'Display Power Controller Thread State:\n  mDisplayId=1\nDisplay Power State:\n'
+        printf '  mScreenState=OFF\n  mScreenReady=true\n  mScreenUpdatePending=true\n  mColorFadeLevel=0.0\n'
+        printf 'Photonic Modulator State:\n  mPendingBacklight=-1.0\n  mStateChangeInProgress=false\n  mBacklightChangeInProgress=false\n'
         printf '  mScreenState=ON\n' ;;
     esac
 }
@@ -137,6 +144,43 @@ class PhoneFilter(unittest.TestCase):
             self.assertNotIn("display", row)
         row = check.parse(self.run_filter(FAKE.replace("PRIVATE\\n' ;;", "PRIVATE\\n'; return 1 ;;")).stdout)
         self.assertNotIn("power", row)
+
+    def test_panel_and_fade(self):
+        def read(text):
+            return check.parse(self.run_filter(text).stdout)
+        normal = read(FAKE)
+        self.assertEqual(normal["display"], "OFF")
+        self.assertEqual(normal["fade"], "zero")
+        self.assertEqual(normal["committed"], "OFF")
+        self.assertEqual(normal["target_light"], "off")
+        self.assertEqual(normal["adapter_light"], "off")
+        self.assertEqual(normal["light_busy"], "false")
+        changing = read(FAKE.replace("mState=OFF", "mState=ON")
+                        .replace("mPendingBacklight=-1.0", "mPendingBacklight=0.3594")
+                        .replace("mBacklightChangeInProgress=false", "mBacklightChangeInProgress=true"))
+        self.assertEqual(changing["requested"], "ON")
+        self.assertEqual(changing["committed"], "OFF")
+        self.assertIn("light_busy=true", check.summary(changing))
+        self.assertNotIn("0.3594", check.summary(changing))
+        self.assertEqual(changing["target_light"], "positive")
+        for invalid in ("NaN", "OFF", "-2.0", "0.5 PRIVATE", "1.1", "PRIVATE=1.0"):
+            self.assertNotIn("fade", read(FAKE.replace("Level=0.0", "Level=" + invalid)))
+
+    def test_panel_scope_and_partial_display(self):
+        for old, new in (("size=1", "size=2"), ("INTERNAL", "EXTERNAL"),
+                         ("LogicalDisplayMapper:", "missing"), ("FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY", "X")):
+            row = check.parse(self.run_filter(FAKE.replace(old, new)).stdout)
+            self.assertNotIn("committed", row)
+            self.assertEqual(row["display"], "OFF")
+        for text in (FAKE.replace("  mDisplayId=1", "  mDisplayId=0"),
+                     FAKE.replace("Display Power State:", "unknown"),
+                     FAKE.replace("  mDisplayId=0", "  mDisplayId=0\n  mDisplayId=2")):
+            self.assertNotIn("display", check.parse(self.run_filter(text).stdout))
+        row = check.parse(self.run_filter(FAKE.replace("mCommittedState=OFF", "mCommittedState=OFF\nDUMP TIMEOUT")).stdout)
+        self.assertNotIn("requested", row)
+        self.assertNotIn("ready_flag", row)
+        self.assertNotIn("target_light", row)
+        self.assertEqual(row["power"], "Awake")
 
     def test_power_sections_and_range(self):
         for label in ('Power Manager State:\\nPower Manager State:', 'Other:'):

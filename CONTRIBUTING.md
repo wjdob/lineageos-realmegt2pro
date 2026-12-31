@@ -31,7 +31,7 @@ python tools/wake_check.py
 
 For an intermittent problem, add `--compare` while the phone works. Leave the window open and press Enter if it happens again naturally. The check waits on the computer without polling the phone. Use the same phone for both readings.
 
-Review the summary before sharing. A question mark means the reading was unavailable. A missing ADB connection alone cannot confirm a shutdown.
+Review the summary before sharing. Say whether the screen lit up, froze or stayed dark. Android can report `screen_ready=true` while the backlight is still changing. A question mark means the reading was unavailable. A lost ADB connection alone cannot confirm a shutdown.
 
 ## If fingerprint setup fails or double tap does nothing
 
