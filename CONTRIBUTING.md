@@ -35,23 +35,25 @@ Review the summary before sharing. Say whether the screen lit up, froze or staye
 
 ## If fingerprint setup fails or double tap does nothing
 
-On Android 17, you can check what Android reports without trying another unlock or wake. Use Python 3 and `adb` with one authorised phone, ordinary debugging and the main user. Run [phone_check.py](tools/phone_check.py) in Android.
+On Android 17, use one authorised phone, ordinary debugging and the main user. Download [phone_check.sh](tools/phone_check.sh) and open Command Prompt or a Linux or macOS terminal in the download folder. Run this with the phone in Android.
 
 ```sh
-python tools/phone_check.py device
+adb shell -T sh -s -- device < phone_check.sh
 ```
 
-Share the three short result lines after reviewing them. Keep your PIN, fingerprints and settings unchanged. A running service alone cannot confirm the sensor is ready.
+Review the three lines before sharing. `empty` means a blank value. `unlisted` means ADB couldn’t see the key. A question mark means unknown. Keep your PIN, fingerprints and settings unchanged. No need to retry enrolment or wake.
 
 ## If adaptive brightness jumps
 
-On Android 17, you can record 20 seconds of display readings with [phone_check.py](tools/phone_check.py). Use one authorised phone with adaptive brightness already on. Skip this check if the phone has been shutting down or the light change is uncomfortable.
+Skip this check if the phone has been shutting down or the light change is uncomfortable. With adaptive brightness already on, use the same [ADB script](tools/phone_check.sh) on Android 17.
 
 ```sh
-python tools/phone_check.py brightness
+adb shell -T sh -s -- brightness < phone_check.sh
 ```
 
-Keep the screen awake. Move from shade into room light when prompted. Note roughly when you saw the jump. The readings cover software requests on the main screen. Dashes mark missing readings.
+Keep the screen awake for 20 seconds. Move from shade to room light after 5 seconds and back after 12. Note when you see a jump. Review the numbers before sharing. The driver summary can be partial or unavailable. The readings show software requests. Keep full logs private.
+
+If you already use [phone_check.py](tools/phone_check.py), its `device` and `brightness` checks still work. The shell script adds the driver summary.
 
 For code contributions, use the relevant [source repository](SOURCES.md).
 Feature requests should explain the use case and desired result.

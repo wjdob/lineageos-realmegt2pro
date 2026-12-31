@@ -15,3 +15,4 @@ jobs:
       - run: python tools/validate_release.py
       - run: python -IB tests/test_wake_check.py
       - run: python -IB tests/test_phone_check.py
+      - run: python -IB -m unittest discover -s tests -p test_phone_shell.py
