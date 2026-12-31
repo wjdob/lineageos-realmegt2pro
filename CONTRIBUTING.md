@@ -33,5 +33,15 @@ For an intermittent problem, add `--compare` while the phone works. Leave the wi
 
 Review the summary before sharing. A question mark means the reading was unavailable. A missing ADB connection alone cannot confirm a shutdown.
 
+## If adaptive brightness jumps
+
+On Android 17, you can record 20 seconds of display readings with [phone_check.py](tools/phone_check.py). Use one authorised phone with adaptive brightness already on. Skip this check if the phone has been shutting down or the light change is uncomfortable.
+
+```sh
+python tools/phone_check.py brightness
+```
+
+Keep the screen awake. Move from shade into room light when prompted. Note roughly when you saw the jump. The readings cover software requests on the main screen. Dashes mark missing readings.
+
 For code contributions, use the relevant [source repository](SOURCES.md).
 Feature requests should explain the use case and desired result.

@@ -17,38 +17,87 @@ def shell(command, seconds=6):
     return result.stdout.decode("utf-8", "replace").strip()
 
 
-def number(text):
-    return text if re.fullmatch(r"-?\d{1,8}(?:\.\d{1,12})?(?:E-?\d{1,2})?", text) else "-"
+# Several controllers print their own lux readings. Keep the dump on the
+# phone and select one awake, adaptive reading from logical display 0.
+DISPLAY = r"""
+{ dumpsys -t 2 display 2>&1 && echo display_query_complete; } | awk '
+    function number(x,limit) {
+        return length(x)<=20 && x ~ /^[0-9]+([.][0-9]+)?([Ee][-+]?[0-9][0-9]?)?$/ && x+0<=limit
+    }
+    /^display_query_complete$/ { done++; next }
+    /DUMP TIMEOUT|Permission Denial|^Error |^Exception / { bad++; next }
+    /^Display Power Controller:$/ { section=$0; active=0; ids=0; next }
+    /^-+$/ { next }
+    /^[^ ]/ { section=$0; next }
+    section=="Display Power Controller:" && /^  mDisplayId=/ {
+        if(++ids>1) bad++
+        active=($0=="  mDisplayId=0")
+        if(active) count++
+        next
+    }
+    !active { next }
+    {
+        p=index($0,"=")
+        if(!p) next
+        k=substr($0,1,p-1); v=substr($0,p+1)
+        if(section=="Display Power State:") {
+            if(k=="  mScreenState") { on++; if(v!="ON") bad++ }
+            if(k=="  mScreenBrightness") { r++; req=v }
+        }
+        if(section=="Photonic Modulator State:" && k=="  mActualBacklight") { b++; sw=v }
+        if(section=="AutomaticBrightnessStrategy:" && k=="  mAppliedAutoBrightness") {
+            applied++
+            if(v!="true") bad++
+        }
+        if(section=="Automatic Brightness Controller State:") {
+            if(k=="  mAmbientLux") { l++; lux=v }
+            if(k=="  mAmbientLuxValid") { valid++; if(v!="true") bad++ }
+            if(k=="  mScreenAutoBrightness") { t++; target=v }
+        }
+    }
+    END {
+        if(!bad && done==1 && $0=="display_query_complete" && count==1 && on==1 &&
+           r==1 && b==1 && applied && l==1 && valid==1 && t==1 &&
+           number(lux,1000000) && number(target,1) && number(req,1) && number(sw,1))
+            printf "%.4f %.9g %.9g %.9g\n",lux,target,req,sw
+    }'
+"""
 
 
 def sample(text):
-    fields = {}
-    for line in text.splitlines():
-        key, _, value = line.strip().partition("=")
-        if key == "mAmbientLux" and value.startswith("-"):
-            continue
-        if key == "mScreenState":
-            fields[key] = value if value in ("ON", "OFF", "DOZE") else "-"
-        elif number(value) != "-":
-            fields[key] = value
-    return " ".join(fields.get(key, "-") for key in
-                    ("mScreenState", "mAmbientLux", "mScreenAutoBrightness",
-                     "mScreenBrightness", "mActualBacklight"))
+    values = text.split()
+    if len(values) != 4:
+        return None
+    for value, limit in zip(values, (1000000, 1, 1, 1)):
+        if not re.fullmatch(r"[0-9]{1,7}(?:\.[0-9]{1,12})?(?:e[+-]?[0-9]{1,2})?", value):
+            return None
+        if float(value) > limit:
+            return None
+    return "ON " + " ".join(values)
 
 
 def brightness():
     if shell("settings get system screen_brightness_mode") != "1":
         print("Adaptive brightness is off or unavailable. No settings changed.")
         return
+    if not sample(shell(DISPLAY)):
+        print("No valid reading. Check that the screen is awake and adaptive brightness is active.")
+        return
+    scale = shell("settings get global animator_duration_scale")
+    if scale in ("0", "0.0", "0.5", "1", "1.0", "1.5", "2", "2.0", "5", "5.0", "10", "10.0", "null"):
+        print("Animator setting", "default" if scale == "null" else scale)
     print("Keep the screen awake. After 5 seconds move from shade into normal room light.")
-    print("seconds state lux auto_target screen_request framework_backlight")
+    print("start_s end_s state lux auto_target screen_request framework_backlight", flush=True)
     start = time.monotonic()
-    while time.monotonic() - start < 20:
-        data = shell("dumpsys display | grep -E '^ *(mScreenState|mAmbientLux|"
-                     "mScreenAutoBrightness|mScreenBrightness|mActualBacklight)='")
-        print(f"{time.monotonic() - start:.2f}", sample(data), flush=True)
+    while True:
+        begin = time.monotonic() - start
+        if begin >= 20:
+            break
+        data = sample(shell(DISPLAY))
+        end = time.monotonic() - start
+        print(f"{begin:.2f} {end:.2f}", data or "- - - - -", flush=True)
         time.sleep(0.35)
-    print("A dash means unavailable. Backlight is a software value.")
+    print("Dashes mark gaps. These software readings cannot show every panel change.")
 
 
 # Read only two camera tags. Summarise on the phone so no log lines leave it.
