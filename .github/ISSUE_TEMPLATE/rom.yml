@@ -8,6 +8,7 @@ body:
       value: |
         Search existing issues first. If only one third-party app misbehaves, use [App compatibility](https://github.com/wjdob/lineageos-realmegt2pro/issues/new?template=app-compatibility.yml).
         Report a phone freeze, shutdown or data loss here even if one app triggered it. Skip repeat tests in those cases.
+        If the screen stayed dark, see the [optional wake check](https://github.com/wjdob/lineageos-realmegt2pro/blob/lineage-24.0/CONTRIBUTING.md#if-the-screen-stays-dark).
   - type: dropdown
     id: lineage_version
     attributes:
@@ -47,7 +48,7 @@ body:
     id: reproduce
     attributes:
       label: Steps to reproduce
-      description: Number the steps. Include frequency and the last working version, if known.
+      description: Describe what happened before the problem, how often it happens and the last working version, if known. For a freeze or shutdown, give the time and time zone and say whether you held Power.
     validations:
       required: true
   - type: textarea

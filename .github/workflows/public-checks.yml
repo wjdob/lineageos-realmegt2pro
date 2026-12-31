@@ -13,3 +13,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/validate_release.py
+      - run: python -IB tests/test_wake_check.py

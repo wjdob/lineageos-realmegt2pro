@@ -19,5 +19,19 @@ A working comparison helps narrow the problem. A ROM change can still affect jus
 
 Share only short, redacted logs or screenshots. Remove account details, messages, credentials, device identifiers and personal media. Keep partition backups private.
 
+## If the screen stays dark
+
+Skip repeat tests. Note the time and time zone, battery level, any charger or accessory, whether sound or vibration continued and whether you held Power to restart.
+
+On Android 17, if a computer already has ADB access, you can run [wake_check.py](tools/wake_check.py) with Python 3 and `adb` on your PATH. Use one phone with ordinary USB or Wireless debugging. Run it while the screen is dark if possible, or once the phone is available again.
+
+```sh
+python tools/wake_check.py
+```
+
+For an intermittent problem, add `--compare` while the phone works. Leave the window open and press Enter if it happens again naturally. The check waits on the computer without polling the phone. Use the same phone for both readings.
+
+Review the summary before sharing. A question mark means the reading was unavailable. A missing ADB connection alone cannot confirm a shutdown.
+
 For code contributions, use the relevant [source repository](SOURCES.md).
 Feature requests should explain the use case and desired result.
