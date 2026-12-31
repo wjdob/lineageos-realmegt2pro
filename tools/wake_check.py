@@ -48,6 +48,21 @@ server() {
 server first
 getprop sys.system_server.start_elapsed | sed -nE 's/^([0-9]{1,14})$/started_ms=\1/p'
 
+# A single query without a layer name runs on the compositor main thread.
+# Keep no period or layer data. dumpsys can write its timeout banner twice.
+{ dumpsys -t 2 SurfaceFlinger --latency && echo query_complete; } |
+    awk -v expired="*** SERVICE 'SurfaceFlinger' DUMP TIMEOUT (2000ms) EXPIRED ***" '
+    $0=="" {next}
+    $0==expired {timeouts++; next}
+    $0=="query_complete" {done++; next}
+    /^[1-9][0-9]+$/ && length($0)>=7 && length($0)<=10 {periods++; next}
+    {bad=1}
+    END {
+        if (bad || done!=1 || $0!="query_complete") exit
+        if (!timeouts && periods==1) print "compositor=reply"
+        if (!periods && (timeouts==1 || timeouts==2)) print "compositor=timeout"
+    }'
+
 # Drop failed or incomplete service dumps.
 dump() {
     { dumpsys -t 2 "$1" && echo query_complete; } | awk -v kind="$1" '
@@ -152,7 +167,7 @@ FIELDS = {
     "requested": SCREEN, "committed": SCREEN, "fade": "zero|partial|full",
     "adapter_light": "off|zero|positive", "target_light": "off|zero|positive",
     "light_busy": "true|false", "state_busy": "true|false",
-    "ready_flag": "true|false", "frozen": "true|false", "input": "true|false", "complete": "yes",
+    "compositor": "reply|timeout", "ready_flag": "true|false", "frozen": "true|false", "input": "true|false", "complete": "yes",
 }
 
 
@@ -187,7 +202,7 @@ def observe(compare):
 
 def summary(row):
     fields = [("project", "ready"), ("uptime_s", "uptime"), ("bootloader", "loader"),
-              ("android", "android"), ("server_starts", "first")]
+              ("android", "android"), ("server_starts", "first"), ("compositor", "compositor")]
     status = "Shell responded."
     if row.get("complete") and row.get("first") and row["first"] == row.get("last"):
         fields.extend([("power", "power"), ("plugged", "powered"), ("battery_pct", "battery"),

@@ -36,6 +36,7 @@ class WakeCheck(unittest.TestCase):
             record = check.observe(False)
         self.assertEqual(record, {"ready": "21631", "uptime": "36"})
         self.assertIn("interrupted", check.summary(record))
+        self.assertIn("compositor=reply", check.summary(dict(record, compositor="reply")))
 
     def test_disconnect_and_invalid_lines(self):
         for data in (b"", b"unauthorised", SAMPLE + b"ready=216AC\n", SAMPLE + b"loader=reboot,PRIVATE\n",
@@ -95,6 +96,9 @@ getprop() {
 }
 dumpsys() {
     case "$3" in
+      SurfaceFlinger)
+        [ "$*" = '-t 2 SurfaceFlinger --latency' ] || exit 5
+        printf '%s\n' '8333333' ;;
       power) printf 'Power Manager State:\n  mWakefulness=Awake\n  mIsPowered=false\n  mBatteryLevel=57\n  mLastSleepReason=timeout\nSettings and Configuration:\n  mIsPowered=true\n  mBatteryLevel=26\nPRIVATE\n' ;;
       input) printf '  DispatchEnabled: true\n  DispatchFrozen: true PRIVATE\n' ;;
       display)
@@ -120,6 +124,23 @@ class PhoneFilter(unittest.TestCase):
                             "uuid=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee")
         return subprocess.run(["dash", "-s", "--", *args], input=(fake + code).encode(),
                               capture_output=True, timeout=4)
+
+    def test_compositor_reply_and_timeout(self):
+        expired = "*** SERVICE 'SurfaceFlinger' DUMP TIMEOUT (2000ms) EXPIRED ***"
+        for data, value in (("8333333", "reply"), (expired, "timeout"),
+                            (expired+"\n\n"+expired, "timeout"), ("", None),
+                            ("8333333\nPRIVATE", None), ("8333333\n"+expired, None),
+                            ("16666666\n8333333", None), (expired.replace("2000", "20"), None)):
+            with self.subTest(data=data):
+                quoted = '"' + data + '"'
+                raw = self.run_filter(FAKE.replace("'8333333'", quoted)).stdout
+                self.assertNotIn(b"8333333", raw)
+                self.assertNotIn(b"PRIVATE", raw)
+                row = check.parse(raw)
+                self.assertEqual(row.get("compositor"), value)
+                self.assertIn("compositor=" + (value or "?"), check.summary(row))
+        with self.assertRaises(ValueError):
+            check.parse(SAMPLE + b"compositor=PRIVATE\n")
 
     def test_single_and_comparison(self):
         for args in ((), ("compare",)):
