@@ -1,6 +1,6 @@
 """Read-only checks for the Realme GT 2 Pro. Run with Python 3 and adb on PATH.
 
-Connect one authorised phone. Run python phone_check.py camera or brightness.
+Connect one authorised phone. Use device, camera or brightness.
 Review the summary before sharing. No root, file transfers or settings changes.
 """
 
@@ -15,6 +15,89 @@ def shell(command, seconds=6):
         ["adb", "shell", command], capture_output=True, timeout=seconds, check=True
     )
     return result.stdout.decode("utf-8", "replace").strip()
+
+
+# A single getprop query prints a blank for both missing and empty entries.
+# Only this allowlist leaves the phone. The shell can have limited visibility.
+DEVICE = r"""
+exec 2>/dev/null
+[ "$(id -u)" = 2000 ] && [ "$(am get-current-user)" = 0 ] || exit 2
+[ "$(getprop ro.build.version.sdk)" = 37 ] && [ "$(getprop sys.boot_completed)" = 1 ] || exit 2
+{ getprop 2>/dev/null && echo props_complete; } | awk '
+function field(name, pattern,   v) {
+    if (!complete || seen[name]>1) return "?"
+    if (!seen[name]) return "unlisted"
+    v=values[name]
+    if (v=="[]") return "empty"
+    if (v !~ /^\[.+\]$/) return "?"
+    v=substr(v,2,length(v)-2)
+    return (v ~ pattern ? v : "?")
+}
+/^\[ro\.(boot\.(prjname|verifiedbootstate|vbmeta\.device_state|flash\.locked)|product\.product\.(device|model))\]: / {
+    end=index($0,"]:")
+    name=substr($0,2,end-2)
+    seen[name]++
+    values[name]=substr($0,end+3)
+}
+/^props_complete$/ { ok++ }
+END {
+    complete=(ok==1 && $0=="props_complete")
+    p=field("ro.boot.prjname","^(21631|216AC)$")
+    b=field("ro.boot.verifiedbootstate","^(orange|yellow|red|green)$")
+    d=field("ro.product.product.device","^RED8ACL1$")
+    m=field("ro.product.product.model","^RMX330[01]$")
+    print "project=" p, "verified=" b, "device=" d, "model=" m
+    if (p !~ /^216(31|AC)$/ || b !~ /^(orange|yellow|red|green)$/ || d!="RED8ACL1" || m !~ /^RMX330[01]$/)
+        complete=0
+    print "vbmeta=" field("ro.boot.vbmeta.device_state","^(locked|unlocked)$"),
+          "flash_locked=" field("ro.boot.flash.locked","^[01]$")
+}'
+service=$(getprop init.svc.fps_hal) || service=?
+case "$service" in running|restarting|stopped) ;; *) service=? ;; esac
+pref() {
+    v=$(settings --user 0 get secure "$1") || v=?
+    case "$v" in 0|1) echo "$v" ;; null) echo unset ;; *) echo "?" ;; esac
+}
+tap=$(pref double_tap_to_wake)
+aod=$(pref doze_always_on)
+power=$({ dumpsys -t 2 power 2>&1 && echo power_complete; } | awk '
+/DUMP TIMEOUT|Permission Denial|^Error |^Exception / { bad++ }
+/^[^ ]/ { active=($0=="Settings and Configuration:"); sections+=active }
+active && /^  mDoubleTapWakeEnabled=/ {
+    count++
+    if ($0 ~ /=(true|false)$/) value=substr($0,index($0,"=")+1)
+}
+END {
+    if (!bad && sections==1 && count==1 && $0=="power_complete" && value ~ /^(true|false)$/) print value
+    else print "?"
+}')
+[ "$(am get-current-user)" = 0 ] || exit 2
+echo "fingerprint_service=$service tap_setting=$tap tap_power=$power always_on=$aod"
+"""
+
+_FIELDS = {
+    "project": "21631|216AC", "verified": "orange|yellow|red|green",
+    "device": "RED8ACL1", "model": "RMX330[01]",
+    "vbmeta": "locked|unlocked", "flash_locked": "[01]",
+    "fingerprint_service": "running|restarting|stopped", "tap_setting": "0|1|unset",
+    "tap_power": "true|false", "always_on": "0|1|unset",
+}
+
+
+def device():
+    text = shell(DEVICE, 15)
+    fields = text.split()
+    if len(fields) != len(_FIELDS):
+        raise ValueError
+    for (name, pattern), field in zip(_FIELDS.items(), fields):
+        key, _, value = field.partition("=")
+        if key != name or not re.fullmatch(pattern + r"|unlisted|empty|\?", value):
+            raise ValueError
+    print(*fields[:4])
+    print(*fields[4:7])
+    print(*fields[7:])
+    print("Unlisted means this ADB shell did not list the key. Empty means it listed a blank value.")
+    print("A question mark means unknown. These readings cannot confirm calibration or a wake event.")
 
 
 # Several controllers print their own lux readings. Keep the dump on the
@@ -133,9 +216,12 @@ def camera():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=["brightness", "camera"])
+    parser.add_argument("check", choices=["device", "brightness", "camera"])
     args = parser.parse_args()
     try:
+        if args.check == "device":
+            device()
+            return
         project = shell("getprop ro.boot.prjname")
         print("Project", project if project in ("21631", "216AC") else "other or hidden")
         if args.check == "camera":

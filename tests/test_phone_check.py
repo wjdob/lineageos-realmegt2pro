@@ -36,6 +36,107 @@ Automatic Brightness Controller State:
 ROW = "9.8219 0.024263054 0.00011815 0.0059711304"
 
 
+PROPS = """[ro.boot.prjname]: [216AC]
+[ro.boot.verifiedbootstate]: [orange]
+[ro.product.product.device]: [RED8ACL1]
+[ro.product.product.model]: [RMX3301]
+[ro.serialno]: [PRIVATE]
+"""
+POWER = """Power Manager State:
+  mDoubleTapWakeEnabled=false
+Settings and Configuration:
+  mDoubleTapWakeEnabled=true
+Other:
+  mDoubleTapWakeEnabled=false
+"""
+FIXTURE = """
+id() { echo 2000; }
+am() { echo 0; }
+getprop() {
+    case "$1" in
+        ro.build.version.sdk) echo 37 ;;
+        sys.boot_completed) echo 1 ;;
+        init.svc.fps_hal) echo running ;;
+        '') printf '%s' '__PROPS__' ;;
+        *) echo PRIVATE ;;
+    esac
+}
+settings() {
+    case "$*" in
+        '--user 0 get secure double_tap_to_wake') echo 1 ;;
+        '--user 0 get secure doze_always_on') echo null ;;
+        *) echo PRIVATE ;;
+    esac
+}
+dumpsys() { printf '%s' '__POWER__'; }
+"""
+CONTROL = ("project=216AC verified=orange device=RED8ACL1 model=RMX3301\n"
+           "vbmeta=unlisted flash_locked=unlisted\n"
+           "fingerprint_service=running tap_setting=1 tap_power=true always_on=unset")
+
+
+class DeviceSummary(unittest.TestCase):
+    def test_only_complete_filtered_output(self):
+        for text in (CONTROL, CONTROL.replace("216AC", "PRIVATE"),
+                     CONTROL + "\nPRIVATE", CONTROL.replace("vbmeta", "project"), ""):
+            with patch.object(check, "shell", return_value=text), redirect_stdout(io.StringIO()) as out:
+                if text == CONTROL:
+                    check.device()
+                    self.assertIn("vbmeta=unlisted", out.getvalue())
+                else:
+                    with self.assertRaises(ValueError):
+                        check.device()
+                    self.assertFalse(out.getvalue())
+
+
+@unittest.skipUnless(shutil.which("dash"), "needs a Linux shell")
+class DeviceFilter(unittest.TestCase):
+    def run_script(self, props=PROPS, power=POWER, fixture=FIXTURE, rc=0):
+        mock = fixture.replace("__PROPS__", props).replace("__POWER__", power)
+        result = subprocess.run(["dash", "-s", "--"], input=(mock + check.DEVICE).encode(),
+                                capture_output=True, timeout=5)
+        self.assertEqual(result.returncode, rc)
+        self.assertNotIn(b"PRIVATE", result.stdout)
+        self.assertFalse(result.stderr)
+        return result.stdout.decode().strip()
+
+    def test_unlisted_and_empty(self):
+        self.assertEqual(self.run_script(), CONTROL)
+        for state in (None, "", "locked", "unlocked"):
+            for lock in (None, "", "0", "1"):
+                props = PROPS
+                if state is not None:
+                    props += f"[ro.boot.vbmeta.device_state]: [{state}]\n"
+                if lock is not None:
+                    props += f"[ro.boot.flash.locked]: [{lock}]\n"
+                def display(v):
+                    return "unlisted" if v is None else v or "empty"
+                self.assertIn(f"vbmeta={display(state)} flash_locked={display(lock)}",
+                              self.run_script(props))
+
+    def test_incomplete_listing_or_unrecognised_values(self):
+        for props in (PROPS.replace("verifiedbootstate", "unrelated"), PROPS + PROPS,
+                      PROPS.replace("RED8ACL1", "PRIVATE"), PROPS.replace("216AC", "PRIVATE"),
+                      PROPS + "[ro.boot.vbmeta.device_state]: [locked]\n" * 2 +
+                      "[ro.boot.flash.locked]: [00]\n"):
+            self.assertIn("vbmeta=? flash_locked=?", self.run_script(props))
+        failed = FIXTURE.replace("'__PROPS__' ;;", "'__PROPS__'; return 1 ;;")
+        self.assertIn("vbmeta=? flash_locked=?", self.run_script(fixture=failed))
+
+    def test_power_and_settings_can_differ(self):
+        self.assertIn("tap_setting=1 tap_power=false", self.run_script(power=POWER.replace("true", "false")))
+        for report in ("", POWER + POWER, POWER + "DUMP TIMEOUT\n", POWER.replace("true", "PRIVATE")):
+            self.assertIn("tap_power=?", self.run_script(power=report))
+        bad = FIXTURE.replace("echo running", "echo PRIVATE").replace("echo null", "echo 1; return 2")
+        text = self.run_script(fixture=bad)
+        self.assertIn("fingerprint_service=?", text)
+        self.assertIn("always_on=?", text)
+
+    def test_guard(self):
+        for check in ("echo 2000", "echo 0", "echo 37", "sys.boot_completed) echo 1"):
+            self.assertFalse(self.run_script(fixture=FIXTURE.replace(check, check + "x"), rc=2))
+
+
 class PhoneCheck(unittest.TestCase):
     def test_numeric_fields_only(self):
         self.assertEqual(check.sample(ROW), "ON " + ROW)

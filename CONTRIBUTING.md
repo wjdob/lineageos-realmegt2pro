@@ -33,6 +33,16 @@ For an intermittent problem, add `--compare` while the phone works. Leave the wi
 
 Review the summary before sharing. A question mark means the reading was unavailable. A missing ADB connection alone cannot confirm a shutdown.
 
+## If fingerprint setup fails or double tap does nothing
+
+On Android 17, you can check what Android reports without trying another unlock or wake. Use Python 3 and `adb` with one authorised phone, ordinary debugging and the main user. Run [phone_check.py](tools/phone_check.py) in Android.
+
+```sh
+python tools/phone_check.py device
+```
+
+Share the three short result lines after reviewing them. Keep your PIN, fingerprints and settings unchanged. A running service alone cannot confirm the sensor is ready.
+
 ## If adaptive brightness jumps
 
 On Android 17, you can record 20 seconds of display readings with [phone_check.py](tools/phone_check.py). Use one authorised phone with adaptive brightness already on. Skip this check if the phone has been shutting down or the light change is uncomfortable.
