@@ -43,6 +43,22 @@ adb shell -T sh -s -- device < phone_check.sh
 
 Review the three lines before sharing. `empty` means a blank value. `unlisted` means ADB couldn’t see the key. A question mark means unknown. Keep your PIN, fingerprints and settings unchanged. No need to retry enrolment or wake.
 
+## If a white frame appears in the selfie preview
+
+First check the saved photo in another gallery. If the frame is only on screen during capture, you can try this optional check on Native29 r2 or Native30. Skip it if the flash is uncomfortable or the phone has been freezing.
+
+1. Download [ferrari_selfie_check.sh](tools/ferrari_selfie_check.sh). Use one phone with ordinary ADB and the main Android user.
+2. Open Realme Camera in front Photo at 4:3. Turn screen flash off and wait for the preview to settle.
+3. In the download folder, run this in Windows Command Prompt or a Linux or macOS terminal.
+
+```sh
+adb shell -T sh -s < ferrari_selfie_check.sh
+```
+
+When it says `Ready`, take one disposable photo in the usual lighting. Leave Camera open until the check ends after 45 seconds. Restore your settings afterward.
+
+The script filters Camera events on the phone and prints names and elapsed milliseconds. It leaves settings and files alone. Review the short output before sharing it with [#30](https://github.com/wjdob/lineageos-realmegt2pro/issues/30). Mention the Camera version and whether the frame appeared. Keep photos and full logs private. If no events match, just say so.
+
 ## If adaptive brightness jumps
 
 Skip this check if the phone has been shutting down or the light change is uncomfortable. With adaptive brightness already on, use the same [ADB script](tools/phone_check.sh) on Android 17.

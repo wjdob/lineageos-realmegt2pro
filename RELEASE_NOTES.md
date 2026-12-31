@@ -13,18 +13,21 @@
 
 [Back up and use Local update](INSTALL.md#updates-and-app-data) with `lineage-24.0-20261230-UNOFFICIAL-ferrari.zip`. The update from Native29 r2 kept apps, media, the Google session and both alpha9 apps. PIN, fingerprint unlock and video playback with sound worked afterward.
 
+On a [clean Native30 install on 216AC](https://github.com/wjdob/lineageos-realmegt2pro/issues/29#issuecomment-8266083943), the owner confirmed first-time fingerprint setup, adding another fingerprint, unlock, double tap to wake and opening Watermark settings.
+
 ## Optional apps
 
 Wait for the ROM update to finish. If both alpha9 apps are installed, use the [paired upgrade](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/realme-camera-photos-24.0-alpha9-to-alpha10-20261230.zip). For one app or a fresh install, follow the [alpha10 guide](INSTALL.md#optional-realme-apps).
 
-The paired upgrade kept Camera and Photos settings. Front Night, Lens, the latest photo thumbnail and Markup → Save copy worked. Fresh installs, individual upgrades and removal still need phone tests.
+The paired upgrade kept Camera and Photos settings. Front Night, Lens, the latest photo thumbnail and Markup → Save copy worked. Installing the apps from scratch, upgrading one app and removing an app still need phone tests.
 
 ## Known issues
 
-- On project 216AC, [fingerprint enrolment](https://github.com/wjdob/lineageos-realmegt2pro/issues/29), [a freeze on wake](https://github.com/wjdob/lineageos-realmegt2pro/issues/31), [double tap](https://github.com/wjdob/lineageos-realmegt2pro/issues/33) and [abrupt brightness changes](https://github.com/wjdob/lineageos-realmegt2pro/issues/34) still need confirmation. The test phone uses 21631.
-- [Custom watermark frames](https://github.com/wjdob/lineageos-realmegt2pro/issues/35) can disappear on save. Use General for now.
+- The 216AC owner still sees [abrupt brightness changes](https://github.com/wjdob/lineageos-realmegt2pro/issues/34). A [freeze on wake](https://github.com/wjdob/lineageos-realmegt2pro/issues/31) reported on Native29 r2 remains unexplained.
+- [Custom watermark frames](https://github.com/wjdob/lineageos-realmegt2pro/issues/37) can disappear on save. Use General for now.
 - Dim photos can still look purple in Photo mode. Try Night at 1×. A crash when taking a 0.6× Night photo has been reported.
-- A [white frame in the selfie preview](https://github.com/wjdob/lineageos-realmegt2pro/issues/30) and [speaker switching in Wire](https://github.com/wjdob/lineageos-realmegt2pro/issues/36) remain under investigation. Photo locking needs Realme’s privacy service.
+- A [white frame in the selfie preview](https://github.com/wjdob/lineageos-realmegt2pro/issues/30) persists on 216AC. [Optional Camera check](CONTRIBUTING.md#if-a-white-frame-appears-in-the-selfie-preview)
+- [Speaker switching in Wire](https://github.com/wjdob/lineageos-realmegt2pro/issues/36) was reported on Native29 r2. A Native30 result is pending. Photo locking needs Realme’s privacy service.
 
 ## Security
 
