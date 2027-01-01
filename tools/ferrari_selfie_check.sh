@@ -2,12 +2,12 @@
 # Read-only, 45 seconds. Start in ordinary front Photo with Camera already open.
 # adb shell -T sh -s < ferrari_selfie_check.sh
 exec 2>/dev/null
-unsupported() { echo 'Use Native29 r2 or Native30, the main user and ordinary ADB.'; exit 2; }
+unsupported() { echo 'Use Native29 r2, Native30 or Native31 r2, the main user and ordinary ADB.'; exit 2; }
 [ "$#" -eq 0 ] && [ "$(id -u)" = 2000 ] && [ "$(am get-current-user)" = 0 ] || unsupported
 [ "$(getprop ro.product.model)" = RMX3301 ] && [ "$(getprop ro.build.version.sdk)" = 37 ] || unsupported
 case "$(getprop ro.boot.prjname)" in 21631|216AC) ;; *) unsupported ;; esac
 case "$(getprop ro.build.version.incremental)" in
-    RMX3301.1797970603.a806750bc112|RMX3301.1798657998.4ec03b59e3fe) ;;
+    RMX3301.1797970603.a806750bc112|RMX3301.1798657998.4ec03b59e3fe|RMX3301.1798755896.d9033ad6f049) ;;
     *) unsupported ;;
 esac
 app=com.oplus.camera

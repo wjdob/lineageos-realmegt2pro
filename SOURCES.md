@@ -1,5 +1,11 @@
 # Sources and credits
 
+## Native31 r2
+
+[Build instructions](source/native31/README.md) · [Camera patch](source/native31/patches/experimental/0020-ferrari-custom-frame-colour.patch) · [Display setting](source/native31/overlays/lineage-24.0/ferrari/init/init.ferrari.display.rc)
+
+This build adds Realme’s stock colour library to the extraction list and applies the 21631 backlight setting to 216AC. The kernel and alpha10 app code come from Native30.
+
 ## Native30
 
 [Build instructions](source/native30/README.md) · [Five ROM patches](source/native30/patches/experimental) · [Alpha10 sources](source/native30/README.md#camera-and-photos-alpha10) · [Release tag](https://github.com/wjdob/lineageos-realmegt2pro/tree/lineage-24.0-20261230-ferrari)
@@ -50,7 +56,7 @@ remain available for inspecting the release.
 
 ## Kernel
 
-Native30, Native29 and Native28 use **Linux 5.10.246-gki-g914935583f0c-dirty**, based on pjgowtham's SM8450 work.
+Native31 r2, Native30, Native29 and Native28 use **Linux 5.10.246-gki-g914935583f0c-dirty**, based on pjgowtham's SM8450 work.
 
 | Tree | Revision |
 | --- | --- |
@@ -58,7 +64,7 @@ Native30, Native29 and Native28 use **Linux 5.10.246-gki-g914935583f0c-dirty**, 
 | [Device trees](https://github.com/pjgowtham/android_kernel_oneplus_sm8450-devicetrees/tree/d8f3eb3fe8f98facd9669aa97d1247f6580e1e58) | `d8f3eb3fe8f98facd9669aa97d1247f6580e1e58` |
 | [Modules](https://github.com/pjgowtham/android_kernel_oneplus_sm8450-modules/tree/ca1104519fcb7e769129e75458a9da4833bcc751) | `ca1104519fcb7e769129e75458a9da4833bcc751` |
 
-Download the [complete Native30 kernel source archive](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261230-ferrari/kernel-source-24.0-20261230-ferrari.tar.gz).
+Download the [complete Native31 r2 kernel source archive](https://github.com/wjdob/lineageos-realmegt2pro/releases/download/lineage-24.0-20261231-ferrari/kernel-source-24.0-20261231-ferrari.tar.gz).
 It includes all three trees, license texts, the applied trusted-app memory change,
 the USB-C and double-tap changes, and the build configuration. See `release/kernel_configs.txt`,
 `release/kernel_version.txt` and `release/kernel-pins.json` inside the archive.

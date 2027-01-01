@@ -3,13 +3,20 @@
 LineageOS/AOSP and pjgowtham's Realme GT2 Pro, SM8450, Oplus and kernel work provide
 the foundation. Original authors retain credit. [Sources](SOURCES.md) lists exact versions.
 
+## Native31 r2 since Native30
+
+- **Custom watermarks** · The ROM includes Realme’s colour selection library and links it to the vendor C++ runtime. General, Custom and Off passed on 21631 with Camera and Photos alpha10. [#37](https://github.com/wjdob/lineageos-realmegt2pro/issues/37)
+- **Adaptive brightness** · 216AC now uses the 21631 backlight setting while awake. The sensor curve and thermal limits stay the same. A 216AC test is still needed. [#34](https://github.com/wjdob/lineageos-realmegt2pro/issues/34)
+
+[Source changes](source/native31/README.md) · [Test results](RELEASE_NOTES.md#updating)
+
 ## Native30 since Native29
 
 - **Double tap to wake** · The touch driver now sends Android’s wake key for a double tap. Other gestures keep their existing keys. [#33](https://github.com/wjdob/lineageos-realmegt2pro/issues/33)
 - **Adaptive brightness** · Native30 uses Android’s default adjustment range. The 1.5-second light sensor delay stays the same. One [216AC owner](https://github.com/wjdob/lineageos-realmegt2pro/issues/29#issuecomment-8266083943) still sees jumps in low light. [#34](https://github.com/wjdob/lineageos-realmegt2pro/issues/34)
 - **Fingerprint enrolment** · On matching RMX3301 phones, Android now recognises the full `216AC` project name. If the bootloader omits the lock state, Android can use the orange verified boot state to identify an unlocked device. An explicit lock report takes priority. Calibration is unchanged. [#29](https://github.com/wjdob/lineageos-realmegt2pro/issues/29)
 - **Local updates** · The updater now reports a failed Camera or Photos restore and starts over on retry after an interrupted app restore. The updater on the running ROM controls retries. [#5](https://github.com/wjdob/lineageos-realmegt2pro/issues/5)
-- **Camera and Photos alpha10** · Front Photo uses sizes advertised by the camera for Full and 16:9. Photos lets Camera use its built-in Watermark settings. General works. Custom frames can still be missing from the saved image. [#32](https://github.com/wjdob/lineageos-realmegt2pro/issues/32) · [#35](https://github.com/wjdob/lineageos-realmegt2pro/issues/35)
+- **Camera and Photos alpha10** · Front Photo uses sizes advertised by the camera for Full and 16:9. Photos lets Camera use its built-in Watermark settings. General works. Native31 r2 fixes missing Custom frames. [#32](https://github.com/wjdob/lineageos-realmegt2pro/issues/32) · [#35](https://github.com/wjdob/lineageos-realmegt2pro/issues/35)
 
 [Native30 source and credits](source/native30/README.md) · [Test results](RELEASE_NOTES.md)
 

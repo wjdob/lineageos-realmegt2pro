@@ -158,26 +158,26 @@
   "kernel_config_sha256": "e72ce945996b9ca426974f11bde2fa4ca13477b659ad4649f4640ec629a5e2dc",
   "platform_security_patch": "2026-10-01",
   "vendor_security_patch": "2025-05-01",
-  "tag": "lineage-24.0-20261230-ferrari",
-  "release_date": "2026-12-30",
-  "rom": "Native30",
+  "tag": "lineage-24.0-20261231-ferrari",
+  "release_date": "2026-12-31",
+  "rom": "Native31",
   "kernel": "5.10.246-gki-g914935583f0c-dirty",
-  "build_incremental": "RMX3301.1798657998.4ec03b59e3fe",
-  "rom_source_commit": "71657156ef24a0687ff7870469143dcaf1ff5e4c",
+  "build_incremental": "RMX3301.1798755896.d9033ad6f049",
+  "rom_source_commit": "fdbe0352248573259ba72ab2a5978df0002992e9",
   "source_manifest_sha256": "20c32bebf983a174d29166f6918d599097c0a5890d35adde2e85ecfbde7e851f",
-  "recipe_sha256": "b65a87aab658d48491234c795afc4ed18de85c23e8b5aefa8c77c42c287e3359",
+  "recipe_sha256": "c092ff29d6cbbe3daf6ed6c6c84e1b68acc2fddf31b5635d45cf9dce0ec4176b",
   "support_images": {
     "boot.img": {
       "bytes": 201326592,
-      "sha256": "6b4b4f3fdf16633c3419aaf5a7316b6f2a2ecb110c7952235094c3f87f2f3964"
+      "sha256": "e5f2efe2c80a7ff390632ebdf7ad01f0bb119d28572486d9da1adba6c2455502"
     },
     "dtbo.img": {
       "bytes": 25165824,
-      "sha256": "3a2484801b429134b6ea1c79157b498d7dc9c09b58275e7d18510bbde66b7f66"
+      "sha256": "da37059b517af0b2d94da2f085a1bbb5a9b66a3ba84a690977d7b75ea5b116f3"
     },
     "recovery.img": {
       "bytes": 104857600,
-      "sha256": "3d5f879ab75207427928cb246c584f9d567b34b7aa77084aaa02d5057085073a"
+      "sha256": "0d8f1a89592ea857391deeb647175ba1dc51ade31effb9bf31bd3d70d6af3bf3"
     },
     "vbmeta.img": {
       "bytes": 12288,
@@ -185,33 +185,34 @@
     },
     "vbmeta_system.img": {
       "bytes": 4096,
-      "sha256": "efbe37763ad42b0c26df5770dd2929c788781e3927dd78772305175b775c963b"
+      "sha256": "f09b280d4fbcc92815c490fd32099645d86bf065194766feaabf94c9e97b4d13"
     },
     "vbmeta_vendor.img": {
       "bytes": 4096,
-      "sha256": "42dfd0bb493ab4f5606d40a6d88f6a5fc9f6427b6fcda27ab538a8d89378798b"
+      "sha256": "40b708edff2ae80f994d18dad9c75c72b5917b24212ede830a9c61c8b7c4f80b"
     },
     "vendor_boot.img": {
       "bytes": 201326592,
-      "sha256": "e52938d34b175687c9c3a59b0d0b78b0b324000f1fd1851451f3ba1b4ab71f35"
+      "sha256": "ce1829a92427cad380684882269b6486566f021a564108faeaf5543ba467a486"
     }
   },
   "tested": {
-    "update": "Native29 r2 to Native30 without a wipe on project 21631",
+    "update": "Native30 to Native31 r2 without a wipe on project 21631",
     "retained": [
       "Google apps",
-      "Camera alpha9",
-      "Photos alpha9"
+      "Camera alpha10",
+      "Photos alpha10"
     ],
-    "unlock": "PIN, ordinary fingerprint unlock and double tap to wake",
-    "apps": "Paired alpha9 to alpha10 upgrade, centred Full and 16:9 selfies, General watermark, front Night, thumbnail, Lens and Markup save copy"
+    "unlock": "PIN and normal fingerprint unlock",
+    "apps": "General, Custom and Off watermarks, Full and 16:9 selfies, Markup save copy, Play Store and video with audio",
+    "display": "Adaptive brightness and interrupted dimming on 21631"
   },
   "untested": [
     "Clean install",
-    "Updates from builds before Native29 r2",
-    "Standalone app installs, upgrades and removals on a phone",
+    "Updates from builds before Native30",
+    "Standalone and paired app ZIPs on a phone",
     "Rollback",
-    "Fingerprint enrolment, double tap and adaptive brightness on 216AC",
+    "216AC brightness and watermark behaviour",
     "L5 activation on an unpatched device"
   ],
   "security_notes": [
@@ -222,66 +223,67 @@
   "installation_effects": "13 OS partitions. Bootloader and radio firmware and GNSS NV are unchanged.",
   "assets": [
     {
-      "name": "lineage-24.0-20261230-UNOFFICIAL-ferrari.zip",
-      "bytes": 2139899010,
-      "sha256": "3ff7e11dbe0101ae60076efd6c83015292c33d1fb336df11839ddaba2df89e04"
+      "name": "lineage-24.0-20261231-UNOFFICIAL-ferrari.zip",
+      "bytes": 2139600347,
+      "sha256": "42236a242782f1be4c0e0909edebb4133a23ed8da1f3aaa450e1b87f8da93b74"
     },
     {
-      "name": "recovery-24.0-20261230-ferrari.img",
+      "name": "recovery-24.0-20261231-ferrari.img",
       "bytes": 104857600,
-      "sha256": "3d5f879ab75207427928cb246c584f9d567b34b7aa77084aaa02d5057085073a"
+      "sha256": "0d8f1a89592ea857391deeb647175ba1dc51ade31effb9bf31bd3d70d6af3bf3"
     },
     {
-      "name": "recovery-support-24.0-20261230-ferrari.zip",
-      "bytes": 52955180,
-      "sha256": "bdc68f20898e88a57c7dece44da30e7edbef184093bee3ce3d6beebb78987f2b"
+      "name": "recovery-support-24.0-20261231-ferrari.zip",
+      "bytes": 52955185,
+      "sha256": "9745d6389a35f2c2e1a12d14bbb2eb5fa693f52aee8864a8d64888bb7a55664f"
     },
     {
-      "name": "kernel-source-24.0-20261230-ferrari.tar.gz",
-      "bytes": 239684740,
-      "sha256": "4d2cd5b7a3e954bfcb84f7405a187860a6d5be58507966673d1bd0858525a13b"
+      "name": "kernel-source-24.0-20261231-ferrari.tar.gz",
+      "bytes": 239671674,
+      "sha256": "7d38cc9201202e292d3420c48d3eb76be2927835bd6c69563268fe18c10ac7e0"
     }
   ],
   "optional_assets": [
     {
-      "name": "realme-camera-24.0-alpha10-20261230-install.zip",
+      "name": "realme-camera-24.0-alpha10-20261231-install.zip",
       "bytes": 186187167,
-      "sha256": "bc32fa8465773b4794376a0c430b90cb2807ebc15906b0598dcc00c829c34db7"
+      "sha256": "9d7758ef16d162a7b27a19570f227e393d4f1b8b005356f9f3d62009e54b66b5"
     },
     {
-      "name": "realme-camera-24.0-alpha10-20261230-check.zip",
+      "name": "realme-camera-24.0-alpha10-20261231-check.zip",
+      "bytes": 70193,
+      "sha256": "e22d6543ab0a66935b56c559a36df4f44d92778c0ba74ad7d1c6616b05fd0f86"
+    },
+    {
+      "name": "realme-camera-24.0-alpha10-20261231-remove.zip",
       "bytes": 70194,
-      "sha256": "563f1d7f02e46cab2ac34adb6ee3845f40dc6e752b699896a3190f689713a2bf"
+      "sha256": "59886b0c6881e6552d24faedd9a4b661f0df21c75eedca29293b0199013dda6a"
     },
     {
-      "name": "realme-camera-24.0-alpha10-20261230-remove.zip",
-      "bytes": 70194,
-      "sha256": "233c49d8d44e0f133208c44d1a7b8874f79c8e44166dbf046eb40b20931cd618"
+      "name": "realme-photos-24.0-alpha10-20261231-install.zip",
+      "bytes": 222883822,
+      "sha256": "8761f34f6e5acfac3f65dd99cbd94f4bd9b3b1135dcd8ed9820ed11205b057e7"
     },
     {
-      "name": "realme-photos-24.0-alpha10-20261230-install.zip",
-      "bytes": 222883823,
-      "sha256": "1881147b86024b5524a7ace70ff517e06c2b66a4e6e1e55043744407d8969258"
+      "name": "realme-photos-24.0-alpha10-20261231-check.zip",
+      "bytes": 69460,
+      "sha256": "f3a735232c9a090473ad7231e7093fc2343c37d53633ddd3624bed82c7edf2e1"
     },
     {
-      "name": "realme-photos-24.0-alpha10-20261230-check.zip",
-      "bytes": 69461,
-      "sha256": "583d36ed31f08d92c060727035d069dc57352541259320ff60be24c945895666"
+      "name": "realme-photos-24.0-alpha10-20261231-remove.zip",
+      "bytes": 69460,
+      "sha256": "83822bd6a8ee04d7b86d46156b03b4f8a92861092671529d7f89e52294e423fe"
     },
     {
-      "name": "realme-photos-24.0-alpha10-20261230-remove.zip",
-      "bytes": 69461,
-      "sha256": "b0d5fee12517d35d47ba40f4de7b18da84f171e9c6366f38615bbe2d6c81b871"
-    },
-    {
-      "name": "realme-camera-photos-24.0-alpha9-to-alpha10-20261230.zip",
-      "bytes": 818521766,
-      "sha256": "d48eed50f3ac4fb4503c1f24cad3a3bb0251a9a4f9b0236c61cbfa06a2156558"
+      "name": "realme-camera-photos-24.0-alpha9-to-alpha10-20261231.zip",
+      "bytes": 818522266,
+      "sha256": "776e429c4da20e2740fdaec02cb2cf94fce393b31ead6f9211efbb547226b92e"
     }
   ],
   "app_versions": {
     "camera": "alpha10",
     "photos": "alpha10",
     "upgrade_from": "alpha9"
-  }
+  },
+  "candidate_revision": 2
 }

@@ -1,0 +1,20 @@
+--- a/proprietary-files.txt
++++ b/proprietary-files.txt
+@@ -863,6 +863,7 @@
+ odm/lib64/libCNamaSDK_vendor.so
+ odm/lib64/libCOppLceTonemapAPI.so
+ odm/lib64/libCaptureBokeh.so
++odm/lib64/libColorMark.so
+ odm/lib64/libDeVIS.so
+ odm/lib64/libEIS.so
+ odm/lib64/libFDClite.so
+--- a/extract-files.py
++++ b/extract-files.py
+@@ -112,6 +112,6 @@
+     'odm/etc/camera/CameraHWConfiguration.config': blob_fixup()
+         .regex_replace('SystemCamera =  0;  0;  1;  1;  1', 'SystemCamera =  0;  0;  0;  0;  1'),
+-    ('odm/lib64/libCOppLceTonemapAPI.so', 'odm/lib64/libSuperRaw.so', 'odm/lib64/libYTCommon.so', 'odm/lib64/libaps_frame_registration.so'): blob_fixup()
++    ('odm/lib64/libCOppLceTonemapAPI.so', 'odm/lib64/libColorMark.so', 'odm/lib64/libSuperRaw.so', 'odm/lib64/libYTCommon.so', 'odm/lib64/libaps_frame_registration.so'): blob_fixup()
+         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+     ('odm/lib64/libAlgoProcess.so', 'vendor/lib64/libcamximageformatutils.so'): blob_fixup()
+         .replace_needed('vendor.oplus.hardware.commondcs-V1-ndk_platform.so', 'vendor.oplus.hardware.commondcs-V1-ndk.so')

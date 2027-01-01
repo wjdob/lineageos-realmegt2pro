@@ -45,7 +45,7 @@ Review the three lines before sharing. `empty` means a blank value. `unlisted` m
 
 ## If a white frame appears in the selfie preview
 
-First check the saved photo in another gallery. If the frame is only on screen during capture, you can try this optional check on Native29 r2 or Native30. Skip it if the flash is uncomfortable or the phone has been freezing.
+First check the saved photo in another gallery. If the frame is only on screen during capture, you can try this optional check on Native29 r2, Native30 or Native31 r2. Skip it if the flash is uncomfortable or the phone has been freezing.
 
 1. Download [ferrari_selfie_check.sh](tools/ferrari_selfie_check.sh). Use one phone with ordinary ADB and the main Android user.
 2. Open Realme Camera in front Photo at 4:3. Turn screen flash off and wait for the preview to settle.

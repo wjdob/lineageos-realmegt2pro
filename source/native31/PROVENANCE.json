@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "base": [
+    "source/lineage-24.0",
+    "source/native28",
+    "source/native29",
+    "source/native30"
+  ],
+  "base_public_commit": "747a569ca3d3148a713a555efbe16c2c19644520",
+  "rom_source_commit": "fdbe0352248573259ba72ab2a5978df0002992e9",
+  "files": [
+    {
+      "path": "tools/build/recipe-24.0.json",
+      "source_commit": "fdbe0352248573259ba72ab2a5978df0002992e9",
+      "sha256": "c092ff29d6cbbe3daf6ed6c6c84e1b68acc2fddf31b5635d45cf9dce0ec4176b"
+    },
+    {
+      "path": "patches/experimental/0020-ferrari-custom-frame-colour.patch",
+      "source_commit": "fdbe0352248573259ba72ab2a5978df0002992e9",
+      "sha256": "99f28e627c4595be1acbc179b9c03978192409eb89a28c3ab3b111663ea8d3e1"
+    },
+    {
+      "path": "overlays/lineage-24.0/ferrari/init/init.ferrari.display.rc",
+      "source_commit": "fdbe0352248573259ba72ab2a5978df0002992e9",
+      "sha256": "85d3394b2330eff622c8ad8f8a4f768d8b1d52f0431944a21ca2fdf901e63beb"
+    }
+  ]
+}

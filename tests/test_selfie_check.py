@@ -148,6 +148,13 @@ class SelfieCheck(unittest.TestCase):
         self.simulate([click.replace("123", "124"), burst.replace(".265", ".099"),
                        touch.replace("HAL", "other")], 4)
 
+    def test_native31_r2(self):
+        for project in ("216AC", "21631"):
+            mock = MOCK.replace("216AC", project).replace(
+                "1797970603.a806750bc112", "1798755896.d9033ad6f049")
+            self.assertEqual(self.simulate([PREVIEW.format("true", "false")], mock=mock),
+                             ["ms event", "100 preview_inverse_off", "100 manager_inverse_off"])
+
     def test_native30_reporter_with_unknown_or_unavailable_values(self):
         mock = MOCK.replace("1797970603.a806750bc112", "1798657998.4ec03b59e3fe")
         message = PREVIEW.format("true", "false")
